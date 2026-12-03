@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+### Changed
+
+- Turnfile relationship reconciled to Turnfile's retirement on 2026-11-30: README, RECIPES.md, INTENT.md, the landing page and `llms.txt`/`llms-full.txt` now describe Turnfile as an archived reference (v1.0.0 specification, v1.0.1 final release, readable and forkable) instead of a maintained graduation target. Links to https://turnfile.work/ are kept. AIDR's status, scope and SPEC.md are unchanged
+
+### Fixed
+
+- INTENT.md now identifies tracked AIDR-0006 as open and awaiting its named human arbiter, correcting the claim that no tracked governance record awaited arbitration. The decision record and its positions and objections are unchanged.
+
 ## [0.3.0] - 2026-09-22
 
 Documentation, navigation and tooling release. SPEC.md remains v0.1.0: the format is

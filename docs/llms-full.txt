@@ -7,7 +7,7 @@
 
 Canonical: https://aidr.work/
 Repository: https://github.com/snapsynapse/aidr
-Updated: 2026-09-22
+Updated: 2026-11-30
 Repository release: 0.3.0 (specification remains 0.1.0)
 
 ## What AIDR is
@@ -124,8 +124,10 @@ fixtures). Conformance verifies form, not the quality of a decision.
 
 - Turnfile (https://turnfile.work/): the full multi-agent session governance
   protocol — lifecycle, mailboxes, ownership, closeout, validators. AIDR is
-  Turnfile's concept at minimum viable size: one decision, one file. A team that
-  outgrows single-decision records graduates to Turnfile sessions. Lineage is by
+  Turnfile's concept at minimum viable size: one decision, one file. Turnfile
+  was retired on 2026-11-30 and its repository archived; the v1.0.0
+  specification and v1.0.1 final release remain readable and forkable as a
+  reference, but it is no longer maintained. AIDR remains active. Lineage is by
   citation, not shared code.
 - AgDR (https://github.com/me2resh/agent-decision-record): documents one AI
   coding agent's decision mid-session. Complementary — AIDR records several

@@ -147,4 +147,4 @@ For the independence statement the Evidence section should carry (see above): Ri
 
 ## Scope
 
-Session-scale governance (many decisions, turn coordination, ownership) is Turnfile, https://turnfile.work/. A recipe here is the one-decision case: positions in, one record out, a human decides.
+Session-scale governance (many decisions, turn coordination, ownership) is out of scope. Turnfile, https://turnfile.work/, covered it and is now an archived reference (retired 2026-11-30). A recipe here is the one-decision case: positions in, one record out, a human decides.

@@ -2,7 +2,7 @@
 
 > One-file AI decision records with human arbitration
 
-Updated: 2026-09-22
+Updated: 2026-11-30
 Repository release: 0.3.0 (specification remains 0.1.0)
 
 Multi-model tools increasingly show you where models disagree, then the disagreement evaporates into a chat answer. Execution logs tell you what ran. Neither answers who objected before we acted, and who decided. AIDR makes that answer a plain file in your repo.
@@ -33,4 +33,4 @@ Multi-model tools increasingly show you where models disagree, then the disagree
 
 ## Related patterns
 
-- [Turnfile](https://turnfile.work/): The full session governance protocol AIDR distills to one file
+- [Turnfile](https://turnfile.work/): The full session governance protocol AIDR distills to one file. Retired 2026-11-30; archived reference (v1.0.0 specification, v1.0.1 final release)

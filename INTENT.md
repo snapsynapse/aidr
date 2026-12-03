@@ -1,7 +1,7 @@
 ---
 title: "AIDR INTENT"
-version: "0.1.13"
-last_updated: 2026-09-05
+version: "0.1.15"
+last_updated: 2026-12-02
 status: active
 description: "Component-level strategy for AIDR as the minimal single-artifact expression of Turnfile's governance concept, plus the delivery-surface roadmap built on it."
 tags: [intent, strategy, aidr, governance, decision-records]
@@ -20,7 +20,7 @@ Multi-model tools (councils, juries, AI code review) increasingly show where mod
 
 ## Design invariants
 
-1. One decision, one file. No session state, ever. Session-scale needs route to Turnfile.
+1. One decision, one file. No session state, ever. Session-scale needs are out of scope; Turnfile, now archived, is the reference design for them.
 2. Adoptable with zero tooling. The linter is optional and must stay dependency-free.
 3. Dissent is never deleted; records are superseded, not rewritten.
 4. Arbitration is human. No model authors the Arbitration section.
@@ -57,10 +57,11 @@ A change to the normative spec (`SPEC.md`) must:
 ## Relationships to other PAICE standards
 
 Turnfile (https://turnfile.work/):
-- Turnfile remains the full session protocol: lifecycle, mailboxes, ownership, closeout, validators. Not deprecated, not forked.
-- AIDR is the front door; Turnfile is the advanced profile. A team that outgrows single-decision records graduates to Turnfile sessions.
+- Turnfile was retired on 2026-11-30 (Maintainer decision 2026-11-17) and its repository archived. It remains readable and forkable as an archived reference: the v1.0.0 specification, the v1.0.1 final release, and its session evidence. https://turnfile.work/ is now its retired record page.
+- Turnfile was the full session protocol: lifecycle, mailboxes, ownership, closeout, validators. From 2026-07-02 to 2026-11-30, AIDR was the front door and Turnfile the advanced profile. A team that outgrows single-decision records can still study or fork Turnfile, but there is no maintained graduation target.
+- Turnfile's retirement does not change AIDR's lifecycle. AIDR stays active and keeps its single-decision scope; it does not absorb session state (design invariant 1).
 - Conceptual lineage is by citation, not shared code or shared history. This repo stays dependency-free and small.
-- Turnfile's INTENT should record this relationship now that the Maintainer has arbitrated AIDR-0001 (2026-07-02); that edit goes through Turnfile's own governance.
+- Turnfile's INTENT records the AIDR relationship and its own retirement (Turnfile INTENT v0.3.0, 2026-11-30), and leaves the description of the graduation path to this repository.
 
 Aggregated Intelligence tenets (https://paice.foundation/papers/aggregated-intelligence-tenets.html):
 - The eight tenets, ratified as canon 2026-07-06, are the design principles beneath both AIDR and Turnfile: structured dissent, independence before influence, preserved disagreement, human-only arbitration, plain-text records, commons licensing, practice-earned rules.
@@ -91,7 +92,7 @@ AIDR-0004 resolved the distribution-home decision on 2026-07-05: the canonical h
 
 ## Open decisions (Maintainer)
 
-No record in the release’s tracked governance inventory awaits Maintainer arbitration. Separate untracked cross-entity review material remains open and is excluded from this release. CONTRIBUTING.md separately retains an unresolved procedural question about mechanical metadata edits; that does not authorize changes to existing records. All phase-1 gates are cleared, and the Ringer worked example is public. The phase-2 stability condition is also cleared: v0.1.0 was followed by the v0.2.0 release without a normative format change. The remaining entry condition is dogfooding in two PAICE repos. Harnessie now provides substantial external evidence with eight arbitrated AIDR records, but Harnessie is a Snap Synapse project and does not satisfy the PAICE-repo gate as written. The 2026-09-05 bounded local inventory found open AIDR records in GuideCheck and PAICE Foundation. Both lint-pass but earn no claims yet; neither is arbitrated, so the MCP server remains gated.
+[AIDR-0006](decisions/AIDR-0006-evaluate-provisional-aggregated-intelligence-claims.md), evaluating provisional Aggregated Intelligence claims, is tracked with `status: open`. It contains model positions and objections but no arbitration; it awaits Sam Rogers, the named human arbiter. Separate private review material is not part of the shipped artifact. Neither that material nor this documentation correction resolves the tracked decision. CONTRIBUTING.md separately retains an unresolved procedural question about mechanical metadata edits; that does not authorize changes to existing records. All phase-1 gates are cleared, and the Ringer worked example is public. The phase-2 stability condition is also cleared: v0.1.0 was followed by the v0.2.0 release without a normative format change. The remaining entry condition is dogfooding in two PAICE repos. Harnessie now provides substantial external evidence with eight arbitrated AIDR records, but Harnessie is a Snap Synapse project and does not satisfy the PAICE-repo gate as written. The 2026-09-05 bounded local inventory found open AIDR records in GuideCheck and PAICE Foundation. Both lint-pass but earn no claims yet; neither is arbitrated, so the MCP server remains gated.
 
 Resolved: AgDR interop outreach opened 2026-07-02 as [me2resh/agent-decision-record#8](https://github.com/me2resh/agent-decision-record/issues/8) (cross-linking plus shared-frontmatter-key alignment; contribute-over-compete, no ask for AgDR to change its model). This was the last unmet phase-1 gate, so aidr graduated `incubating` -> `active` in `portfolio.yaml` the same day. SPEC.md v0.1.0 ratified 2026-07-02 via [AIDR-0002](decisions/AIDR-0002-ratify-spec-v0.1.0.md) (`status: draft` to `status: ratified`), the first multi-model record: independent positions from Anthropic (Claude), OpenAI (Codex), and Google (Gemini), all recommending, arbitrated by the Maintainer. This clears the phase-1 ratification gate in the delivery-surface roadmap. AIDR-0001 arbitrated 2026-07-02 (accepted as drafted). Name confirmed "AI Decision Records (AIDR)"; canonical URL https://aidr.work/ (purchased 2026-07-02). Repo `snapsynapse/aidr` created 2026-07-02 and flipped public 2026-07-02 (the "Prepare repo for public release" commit); the manifest note and this section reconciled to the public state the same day. aidr.work landing page went live 2026-07-02 (HTTPS enforced, DNS verified against all four expected IPs, assistant-guide.txt confirmed served byte-identical at the canonical `.well-known` path). Portfolio membership: aidr is a standalone `spec`-role component in `portfolio.yaml` (not a Turnfile surface — lineage is by citation, not shared code), admitted 2026-07-02 and graduated to active the same day.
 
@@ -110,6 +111,9 @@ Deviations from `0_Across/Repo Standards.md`, each with reason and status:
 
 ## Changelog
 
+- 2026-12-02 v0.1.15 - Corrected the open-decisions description to identify tracked AIDR-0006 as awaiting human arbitration. The decision record, positions, objections, format and delivery-surface gates are unchanged.
+
+- 2026-11-30 v0.1.14 - Reconciled the Turnfile relationship to Turnfile's retirement (2026-11-30, Maintainer decision 2026-11-17): Turnfile is now an archived reference (v1.0.0 specification, v1.0.1 final release, readable and forkable) rather than a maintained graduation target. Design invariant 1 keeps session state out of scope. AIDR's own status and roadmap are unchanged. SPEC.md is untouched.
 - 2026-09-05 v0.1.13 - Reconciled both repo handoffs, transferred deferred surface contracts, corrected the handoff lifecycle, and identified two open PAICE adoption records without changing the MCP gate.
 
 - 2026-07-21 v0.1.12 - Reconciled execution state after the handoff audit: retired the launch-gated work packet, recorded the completed Ringer surface, marked format stability cleared, and documented that Harnessie's eight arbitrated records are strong external dogfood but do not satisfy the two-PAICE-repo phase-2 gate. Replaced the public reference to a gitignored handoff with the tracked audit.

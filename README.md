@@ -164,7 +164,7 @@ node tools/aidr-lint.mjs --strict decisions/
 
 Use it when a decision involves AI positions and someone will later need to reconstruct why it was made: architecture calls, release gates, security-relevant changes, public claims. Skip it for routine work; a decision record nobody needed is noise.
 
-Need session-scale governance (multiple agents working over time, mailboxes, turn coordination, ownership)? That is [Turnfile](https://turnfile.work/), the full protocol this format distills. AIDR is Turnfile's concept at minimum viable size: one decision, one file. Need to verify agent-produced changes before merging them? That is a separate tool, [Harnessie](https://harnessie.com/). AIDR is useful on its own; adopting it does not require either.
+Need session-scale governance (multiple agents working over time, mailboxes, turn coordination, ownership)? AIDR deliberately does not cover it. [Turnfile](https://turnfile.work/), the full protocol this format distills, was retired on 2026-11-30 and is archived: its v1.0.0 specification and v1.0.1 final release remain readable and forkable as a reference, but it is no longer maintained. AIDR is Turnfile's concept at minimum viable size: one decision, one file. AIDR itself remains active. Need to verify agent-produced changes before merging them? That is a separate tool, [Harnessie](https://harnessie.com/). AIDR is useful on its own; adopting it does not require either.
 
 ## Relationship to AgDR
 
