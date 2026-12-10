@@ -53,3 +53,7 @@ handoffs/
 working-session/
 working/
 .turnfile-guard-overrides.log
+
+# --- baseline additions (automated audit 2026-12-10) ---
+.playwright-mcp/
+.search-evidence-private/
