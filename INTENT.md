@@ -8,6 +8,8 @@ tags: [intent, strategy, aidr, governance, decision-records]
 ---
 # AIDR INTENT
 
+Project status: WIP (repostatus.org), as of 2026-12-10.
+
 Component-scoped strategy. Portfolio-level strategy lives in `paice-foundation/INTENT.md`. The decision to create this project is itself recorded as [examples/AIDR-0001](examples/AIDR-0001-spin-out-aidr-from-turnfile.md), arbitrated and accepted by the Maintainer on 2026-07-02: the project's founding, human-reviewed kickoff. That founding record was single-position by design; every subsequent decision is recorded as an AIDR carrying independent model positions with Maintainer arbitration. The first such multi-model record is [decisions/AIDR-0002](decisions/AIDR-0002-ratify-spec-v0.1.0.md), which ratified SPEC v0.1.0 on 2026-07-02 (independent positions from Anthropic, OpenAI, and Google; arbitrated by the Maintainer).
 
 ## What this is

@@ -1,5 +1,7 @@
 # AI Decision Records (AIDR)
 
+[![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
+
 **Keep the decision after the chat is gone.**
 
 An AIDR is one Markdown file containing the question, each participant's position, any objections, and the human's decision. No runtime. No service. No protocol to learn. Here is a completed record about where to keep a shared agent skill.
