@@ -1,6 +1,6 @@
 # Support
 
-AIDR is a small open specification and reference linter.
+AIDR is a small open specification and reference linter. The project is Inactive: it is no longer being actively developed, and issues are answered as time allows.
 
 ## Questions and proposals
 

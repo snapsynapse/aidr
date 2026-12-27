@@ -22,7 +22,7 @@ AIDR (AI Decision Records) is a single-file markdown format for recording conseq
 - `tools/aidr-lint.mjs`, `tools/aidr-assemble.mjs` — reference linter and position-file assembler, both zero-dependency; shared parser core in `tools/lib/aidr-core.mjs`.
 - `tests/` — conformance suite (`tests/run.mjs`, `tests/assemble.test.mjs`, `tests/fixtures/`) pinning the linter to `SPEC.md`.
 - `skills/aidr/` - canonical home for the agent-agnostic AIDR Skill (SKILL.md, MANIFEST.yaml, CHANGELOG.md); teaches an agent to open a record, position, object, assemble, lint, and request arbitration. It never authors arbitration itself.
-- `audits/` - tracked current-state assessments. Read `audits/README.md` first: it names which audit is current, which are supporting evidence, and which are superseded. Use the latest handoff-relevance audit instead of private historical handoffs as an execution packet.
+- `audits/` - tracked current-state assessments. Read `audits/README.md` first: it names which audit is current, which are supporting evidence, and which are superseded. INTENT.md is authoritative for what is open or closed out; the audits are dated evidence.
 - `docs/` — the aidr.work static site (landing page, `why.html`, `llms.txt`/`llms-full.txt`, `.well-known/assistant-guide.txt`).
 - `RECIPES.md` — runner-agnostic position-sweep recipe (fan a brief to N providers, assemble, lint-gate).
 - `INTENT.md` — roadmap, design rules, open decisions, exceptions to repo standards, changelog of intent itself.
@@ -49,9 +49,10 @@ node tests/run.mjs
 
 CI runs the same two steps on Node 20 for every PR and push to `main`.
 
-## Current state (as of the 2026-09-22 release)
+## Current state (as of 2026-12-27)
 
+- Project status: Inactive (repostatus.org). Keep the README badge, the INTENT `Project status:` line and the site copy in agreement.
 - The tracked governance inventory contains five records: AIDR-0001 through AIDR-0004 arbitrated, and AIDR-0006 open. AIDR-0006 (provisional Aggregated Intelligence claims, questions A and B) carries recovered positions and an objection round but no arbitration; only the named human may write it. Its working state is in the gitignored `working-session/TURNFILE.yaml` at `awaiting-human-decisions`. CONTRIBUTING.md retains a separate procedural question about mechanical metadata edits.
 - Spec remains v0.1.0 (ratified). Latest published repo release is v0.3.0 (2026-09-22). The 0.2.1 candidate was never published and is superseded by it.
-- For adoption evidence and MCP entry conditions, read INTENT.md and audits/handoff-relevance-2026-09-05.md. For candidate validation and publication prerequisites, read audits/release-readiness-2026-09-05.md.
-- Health: make check passes 25/25 top-level checks, including 11/11 assembler checks, as of 2026-09-22.
+- Delivery surfaces 2 to 5 (MCP server, GitHub Action, SDK, CI gate) are closed out as not built. Reasons, evidence and restart conditions are in INTENT.md. For candidate validation and publication prerequisites, read audits/release-readiness-2026-09-05.md.
+- Health: make check passes 25/25 top-level checks, including 11/11 assembler checks, as of 2026-12-27.

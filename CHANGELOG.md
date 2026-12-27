@@ -7,11 +7,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Turnfile relationship reconciled to Turnfile's retirement on 2026-11-30: README, RECIPES.md, INTENT.md, the landing page and `llms.txt`/`llms-full.txt` now describe Turnfile as an archived reference (v1.0.0 specification, v1.0.1 final release, readable and forkable) instead of a maintained graduation target. Links to https://turnfile.work/ are kept. AIDR's status, scope and SPEC.md are unchanged
+- Project status is now Inactive ([repostatus.org](https://www.repostatus.org/#inactive)) as of 2026-12-27, previously WIP: stable and usable, no longer being actively developed, with support and maintenance as time allows. README, INTENT.md, SECURITY.md, SUPPORT.md, the landing page and `llms.txt`/`llms-full.txt` say so
+- Turnfile relationship reconciled to Turnfile's retirement on 2026-11-30: README, RECIPES.md, INTENT.md, the landing page and `llms.txt`/`llms-full.txt` now describe Turnfile as an archived reference (v1.0.0 specification, v1.0.1 final release, readable and forkable) instead of a maintained graduation target. Links to https://turnfile.work/ are kept. AIDR's scope and SPEC.md are unchanged
+- INTENT.md closes out delivery surfaces 2 to 5 (MCP server, GitHub Action, second-opinion SDK, CI governance gate) as not built, each with its reason and what would restart it. PRIOR_ART.md, PROJECT_CONTEXT.md, CLAUDE.md and `audits/delivery-surface-design.md` match
+- AgDR interop recorded as declined by the AgDR maintainer on 2026-09-20 in INTENT.md, PRIOR_ART.md, PROJECT_CONTEXT.md and `llms-full.txt`. The ADR org listing and FINOS AIR mapping are recorded as not done
 
 ### Fixed
 
 - INTENT.md now identifies tracked AIDR-0006 as open and awaiting its named human arbiter, correcting the claim that no tracked governance record awaited arbitration. The decision record and its positions and objections are unchanged.
+- `decisions/README.md` lists AIDR-0006, which was missing from its table. `audits/README.md` indexes the five AIDR-0006 review packets and no longer calls them untracked
 
 ## [0.3.0] - 2026-09-22
 

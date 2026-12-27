@@ -2,6 +2,8 @@
 
 Status: deferred design input, reconciled 2026-09-05 from the processed July 1 execution handoff. INTENT.md owns sequencing and entry gates. This document authorizes no implementation or publication.
 
+Update 2026-12-27: none of these four surfaces was built, and none is planned. INTENT.md records why and what would restart each one. The contracts below are kept unchanged for anyone who picks one up.
+
 ## MCP server
 
 Enter only after format stability and real arbitrated dogfood in two other PAICE repositories, with at least one record earning independent-positions. Stability is met; dogfood remains pending.

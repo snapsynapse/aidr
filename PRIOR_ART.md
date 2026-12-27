@@ -42,16 +42,16 @@ Execution-layer tools mechanically verify what ran and whether checks passed. AI
 
 ## Code review tools
 
-CodeRabbit, Qodo/PR-Agent, Greptile, Ellipsis, and Copilot code review are single-model or single-provider per repo as of mid-2026. None runs heterogeneous model families on the same diff and surfaces inter-model disagreement as the product. That gap is the target of the planned AIDR GitHub Action (see the roadmap in INTENT.md).
+CodeRabbit, Qodo/PR-Agent, Greptile, Ellipsis, and Copilot code review are single-model or single-provider per repo as of mid-2026. None runs heterogeneous model families on the same diff and surfaces inter-model disagreement as the product. An AIDR GitHub Action was proposed for that gap and not built (see the roadmap in INTENT.md).
 
 ## Governance and audit standards
 
 - FINOS AIR requires human approval before agent actions and detailed audit logging in financial services; a normative hook AIDR conformance claims can cite, and a candidate contribution venue.
-- MCP governance today is gateways, registries, and policy layers (MCPManager, Tyk guidance). No MCP server records positions, objections, and arbitration; that gap is the target of the planned AIDR MCP server.
+- MCP governance today is gateways, registries, and policy layers (MCPManager, Tyk guidance). No MCP server records positions, objections, and arbitration; an AIDR MCP server was proposed for that gap and not built (see the roadmap in INTENT.md).
 - No project was found using git commit trailers or git notes for AI decision provenance. Open space.
 
 ## Contribute-over-compete posture
 
-- AgDR: interop issue [#8](https://github.com/me2resh/agent-decision-record/issues/8) opened 2026-07-02, proposing cross-links and compatible overlapping frontmatter keys. Credit in SPEC.md section 9 is complete.
-- ADR org (adr.github.io): once AIDR is stable, propose a listing alongside MADR and DRF as a related format.
-- FINOS AIR: map AIDR conformance claims (human-arbitrated, dissent-preserved) to AIR mitigation controls and propose AIDR as an evidence format.
+- AgDR: interop issue [#8](https://github.com/me2resh/agent-decision-record/issues/8) opened 2026-07-02, proposing cross-links and compatible overlapping frontmatter keys. The AgDR maintainer declined on 2026-09-20 and closed the issue; AgDR stays independent. Credit in SPEC.md section 9 is complete.
+- ADR org (adr.github.io): the idea was to propose a listing alongside MADR and DRF as a related format. Not done.
+- FINOS AIR: the idea was to map AIDR conformance claims (human-arbitrated, dissent-preserved) to AIR mitigation controls and propose AIDR as an evidence format. Not done.

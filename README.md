@@ -1,6 +1,6 @@
 # AI Decision Records (AIDR)
 
-[![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
+[![Project Status: Inactive – The project has reached a stable, usable state but is no longer being actively developed; support/maintenance will be provided as time allows.](https://www.repostatus.org/badges/latest/inactive.svg)](https://www.repostatus.org/#inactive)
 
 **Keep the decision after the chat is gone.**
 
@@ -123,7 +123,7 @@ Multi-model tools (councils, juries, AI code review) show where models disagree,
 | [RECIPES.md](RECIPES.md) | How to produce records mechanically: the runner-agnostic position sweep and worked Ringer example |
 | [WHY.md](WHY.md) | Why AIDR refuses model-synthesized verdicts |
 | [PRIOR_ART.md](PRIOR_ART.md) | Survey of adjacent work and the gap AIDR fills |
-| [INTENT.md](INTENT.md) | Where this project is going |
+| [INTENT.md](INTENT.md) | What this project is for, its design rules, and what was not built |
 | [CONFORMANCE.md](CONFORMANCE.md) | Claim definitions and current fixture coverage |
 | [CHANGELOG.md](CHANGELOG.md) | Notable changes, Keep a Changelog format |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose changes |
@@ -166,7 +166,7 @@ node tools/aidr-lint.mjs --strict decisions/
 
 Use it when a decision involves AI positions and someone will later need to reconstruct why it was made: architecture calls, release gates, security-relevant changes, public claims. Skip it for routine work; a decision record nobody needed is noise.
 
-Need session-scale governance (multiple agents working over time, mailboxes, turn coordination, ownership)? AIDR deliberately does not cover it. [Turnfile](https://turnfile.work/), the full protocol this format distills, was retired on 2026-11-30 and is archived: its v1.0.0 specification and v1.0.1 final release remain readable and forkable as a reference, but it is no longer maintained. AIDR is Turnfile's concept at minimum viable size: one decision, one file. AIDR itself remains active. Need to verify agent-produced changes before merging them? That is a separate tool, [Harnessie](https://harnessie.com/). AIDR is useful on its own; adopting it does not require either.
+Need session-scale governance (multiple agents working over time, mailboxes, turn coordination, ownership)? AIDR deliberately does not cover it. [Turnfile](https://turnfile.work/), the full protocol this format distills, was retired on 2026-11-30 and is archived: its v1.0.0 specification and v1.0.1 final release remain readable and forkable as a reference, but it is no longer maintained. AIDR is Turnfile's concept at minimum viable size: one decision, one file. AIDR itself has been [Inactive](https://www.repostatus.org/#inactive) since 2026-12-27: stable and usable, no longer being actively developed, with support and maintenance as time allows. Need to verify agent-produced changes before merging them? That is a separate tool, [Harnessie](https://harnessie.com/). AIDR is useful on its own; adopting it does not require either.
 
 ## Relationship to AgDR
 
