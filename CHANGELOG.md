@@ -12,8 +12,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - INTENT.md closes out delivery surfaces 2 to 5 (MCP server, GitHub Action, second-opinion SDK, CI governance gate) as not built, each with its reason and what would restart it. PRIOR_ART.md, PROJECT_CONTEXT.md, CLAUDE.md and `audits/delivery-surface-design.md` match
 - AgDR interop recorded as declined by the AgDR maintainer on 2026-09-20 in INTENT.md, PRIOR_ART.md, PROJECT_CONTEXT.md and `llms-full.txt`. The ADR org listing and FINOS AIR mapping are recorded as not done
 
+### Security
+
+These fixes tighten the reference tools to the existing SPEC.md v0.1.0; the format is unchanged. A record that passed before can fail now if it broke a rule the linter did not check.
+
+- `aidr-lint` no longer succeeds when it checked nothing. An empty directory, a misnamed record or a missing path fails, and records in a subfolder are reported as not checked
+- `aidr-lint` no longer loses dissent. A heading inside a code block used to end the section, dropping every later position while the record still passed. Repeated fields, sections or metadata, sections out of order, Position headings outside Positions and headings with unclear structure now fail. Positions inside an HTML comment no longer count
+- `human-arbitrated` and `dissent-preserved` are no longer awarded when `decided_by` is not the arbiter, the arbiter is a recorded agent, an objection is empty, or recorded dissent has no arbitration prose
+- `aidr-lint` rejects impossible dates, a heading that differs from `agent`, repeated agent labels, duplicate IDs in one directory, a filename whose number differs from `id`, a partly filled Arbitration section on an open record, and a `superseded_by` that is not another record ID
+- `aidr-assemble` rejects an objection filed in another participant's name, a code block or comment left open, a line break in `--arbiter`, and an ID already used in the output directory. It lints the record before writing it, does not write through a symlink, and `--force` replaces only an open record
+- Control codes in a record or path are escaped before they reach the terminal
+- The RECIPES.md gate matched `independent-positions` in a filename. It now matches only the earned claims
+
 ### Fixed
 
+- Records with Windows line endings or a byte-order mark are accepted. Invalid UTF-8 is rejected
+- A missing path or mistyped option prints one line instead of a stack trace. Usage errors from `aidr-lint` exit 2
 - INTENT.md now identifies tracked AIDR-0006 as open and awaiting its named human arbiter, correcting the claim that no tracked governance record awaited arbitration. The decision record and its positions and objections are unchanged.
 - `decisions/README.md` lists AIDR-0006, which was missing from its table. `audits/README.md` indexes the five AIDR-0006 review packets and no longer calls them untracked
 

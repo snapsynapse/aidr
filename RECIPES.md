@@ -80,11 +80,11 @@ node tools/aidr-lint.mjs decisions/AIDR-0004-your-decision-title.md
 ```
 
 - Required flags: `--id`, `--title`, `--brief`, `--positions`, `--out`. Optional: `--date`, `--arbiter`, `--force`.
-- `--out` is an existing directory, not a filename; the tool derives `<id>-<slug>.md` from the lowercased title. It does not `mkdir`, and refuses to overwrite without `--force`.
+- `--out` is an existing directory, not a filename; the tool derives `<id>-<slug>.md` from the lowercased title. It does not `mkdir`, refuses an ID another file in the directory already uses, and refuses to overwrite without `--force`. `--force` replaces an open record, never a decided one.
 - The record's `date` defaults to the newest input mtime as a UTC calendar date; pass `--date YYYY-MM-DD` to pin it.
 - Exit codes: 0 success, 1 malformed input, 2 usage error.
 
-The assemble step enforces the format contract: all five metadata keys, heading label equal to `agent`, exactly one Position block per file, no duplicate `agent` labels, no level-2 headings inside a block. A participant file that dodged your runner's checks still gets rejected here rather than landing silently in the record. Expected lint output with two or more distinct providers:
+The assemble step enforces the format contract: all five metadata keys, heading label equal to `agent`, exactly one Position block per file, no duplicate `agent` labels, no level-1 or level-2 headings inside a block, no code block or HTML comment left open, and no objection filed in another participant's name. The finished record is linted before it is written. A participant file that dodged your runner's checks still gets rejected here rather than landing silently in the record. Expected lint output with two or more distinct providers:
 
 ```
 PASS decisions/AIDR-0004-your-decision-title.md [independent-positions]
@@ -95,10 +95,10 @@ Replace: AIDR-0004-your-decision-title.md -> the exact output filename
 Customize
 ```bash
 aidr_result=$(node tools/aidr-lint.mjs decisions/AIDR-0004-your-decision-title.md) &&
-printf '%s\n' "$aidr_result" | grep -q 'PASS.*independent-positions'
+printf '%s\n' "$aidr_result" | grep -q '^PASS .*\[.*independent-positions'
 ```
 
-An `### Objection: <label> to <reference>` heading after a participant's Position block is lifted into the record's Objections section in filename order; inline-prose objections stay inside the position. The bundled contract above asks for inline prose; switch both together if you want heading-style routing.
+An `### Objection: <label> to <reference>` heading after a participant's Position block, where `<label>` is that participant's own label, is lifted into the record's Objections section in filename order; inline-prose objections stay inside the position. The bundled contract above asks for inline prose; switch both together if you want heading-style routing.
 
 ### Arbitration
 
@@ -138,7 +138,7 @@ Customize
 ```bash
 node tools/aidr-assemble.mjs --id AIDR-NNNN --title "..." --brief brief.md --positions positions/ --out decisions/
 aidr_result=$(node tools/aidr-lint.mjs decisions/RECORD_FILENAME) &&
-printf '%s\n' "$aidr_result" | grep -q 'PASS.*independent-positions'
+printf '%s\n' "$aidr_result" | grep -q '^PASS .*\[.*independent-positions'
 ```
 
 or make the second phase a one-task Ringer manifest whose `check` is exactly that lint gate: exit code zero verifies a lint-passing record with the declared independent-positions claim; the run evidence must establish the actual preparation process.

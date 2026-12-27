@@ -17,6 +17,10 @@ Claims are verifiable by any party from the file alone. This report is informati
 
 The reference linter checks structural prerequisites for conformance and claim eligibility. It cannot prove semantic facts such as whether Arbitration prose adequately addresses every objection; those remain human review responsibilities.
 
+The linter reads a record the way a reader of the rendered page would, and rejects what the two could read differently: repeated fields, sections or metadata; sections out of order; Position headings outside Positions; and headings whose place inside a list or raw HTML is unclear. Headings inside a code block, and anything inside an HTML comment, are not structure and earn nothing. It is not a full markdown renderer. When it cannot tell, it fails and names the line.
+
+SPEC.md section 5.5 lets `decided_by` be the arbiter's name or handle. The linter accepts a shorter form of the same name ("Sam" for "Sam Rogers") and rejects anything else, including the label or model of a recorded agent. It cannot tell whether a name belongs to a person.
+
 ## Fixture Coverage
 
 | Fixture | Status | Claims earned |
@@ -43,7 +47,7 @@ node tests/run.mjs
 The first command lints the shipped records. The second runs the conformance suite
 (`tests/README.md`), which pins the reference linter to SPEC.md: every invalid fixture
 must be rejected on its specific rule, and every valid record must earn exactly its
-claim set. Suite last run 2026-09-22: 25/25 top-level checks passed, including 11/11 assembler checks.
+claim set. Suite last run 2026-12-27: 68/68 top-level checks passed, including 25/25 assembler checks.
 
 CI runs these same checks on pushes to `main` and on pull requests.
 
