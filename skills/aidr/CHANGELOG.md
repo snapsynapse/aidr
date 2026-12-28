@@ -1,13 +1,18 @@
 ---
 skill_bundle: aidr
 file_role: reference
-version: 2
-version_date: 2026-09-05
-previous_version: 1
-change_summary: Clarifies scaffold validity, tool discovery and structural claim limits.
+version: 3
+version_date: 2026-12-27
+previous_version: 2
+change_summary: Follows SPEC.md v0.2.0 on transcribing the arbiter's dictation.
 ---
 
 # Changelog
+
+## v1.1.0 -- 2026-12-27
+
+- SKILL.md v3: follow SPEC.md v0.2.0. A transcribed arbitration names the transcriber and identifies paraphrased passages, which the arbiter approves before they are recorded.
+- No new platform test was run for this version.
 
 ## v1.0.1 -- 2026-09-05
 

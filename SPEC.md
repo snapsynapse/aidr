@@ -1,14 +1,14 @@
 ---
 title: "AI Decision Records (AIDR) Specification"
-version: "0.1.0"
+version: "0.2.0"
 status: ratified
-last_updated: 2026-07-02
+last_updated: 2026-12-27
 description: "A single-file markdown format for recording decisions involving AI agents: independent positions, preserved dissent, and human arbitration."
 tags: [aidr, specification, governance, decision-records, agents]
 ---
 # AI Decision Records (AIDR) Specification
 
-Version 0.1.0 (ratified 2026-07-02). The key words MUST, MUST NOT, SHOULD, and MAY are to be interpreted as described in RFC 2119.
+Version 0.2.0 (ratified 2026-12-27; v0.1.0 was ratified 2026-07-02). The key words MUST, MUST NOT, SHOULD, and MAY are to be interpreted as described in RFC 2119.
 
 ## 1. Purpose
 
@@ -22,7 +22,7 @@ AIDR answers two questions that execution logs and chat transcripts answer poorl
 2. Plain markdown plus YAML frontmatter. Readable and writable without tooling.
 3. Positions are first-class. A dissenting position is not an error state.
 4. Dissent is never deleted. Records are superseded, not rewritten.
-5. Arbitration is human. An agent MUST NOT author the Arbitration section.
+5. Arbitration is human. An agent MUST NOT author the Arbitration section. An agent MAY transcribe what the arbiter dictates (section 5.5).
 6. Vendor-neutral. No field requires any particular model, provider, or runtime.
 
 ## 3. File conventions
@@ -80,11 +80,15 @@ One level-3 subsection per objection, heading `### Objection: <participant-label
 
 If any participant disagreed with any position and that disagreement is not already captured as an `oppose` or `alternative` position, it MUST be recorded here. Objections are never removed once recorded.
 
+The arbiter addresses each objection in the Arbitration prose as specified in section 5.5. There is no separate section for the arbiter's replies.
+
 ### 5.5 Arbitration (required when status is arbitrated or superseded)
 
-Authored by the human named in `arbiter`. MUST include a metadata list:
+Authored by the human named in `arbiter`. An agent MAY transcribe the arbiter's dictation. The section MUST name the transcriber and identify any paraphrased passages. The arbiter MUST approve those passages before they are recorded as the arbiter's words.
 
-- `decided_by`: the arbiter's name or handle.
+The section MUST include a metadata list:
+
+- `decided_by`: the arbiter's name or handle. It MAY be a shorter form of the name in `arbiter`, and MUST identify the same human.
 - `date`: ISO 8601 date of the decision.
 - `decision`: one-sentence statement of what was decided.
 
@@ -112,7 +116,7 @@ A conforming record additionally qualifies for the following named claims:
 - `dissent-preserved`: at least one `oppose` or `alternative` position or one objection exists, and the Arbitration prose addresses it.
 - `human-arbitrated`: `status` is `arbitrated` and the Arbitration section satisfies section 5.5.
 
-Claims are verifiable by any party from the file alone. The reference linter is `tools/aidr-lint.mjs`; conformance is defined by this specification, not by the tool.
+The structure behind each claim is verifiable by any party from the file alone. A file cannot prove who wrote each part, when, or whether positions were formed in isolation; version history and process evidence support those. The reference linter is `tools/aidr-lint.mjs`; conformance is defined by this specification, not by the tool.
 
 ## 8. What AIDR is not
 

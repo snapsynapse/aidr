@@ -1,6 +1,6 @@
 # AI Decision Records (AIDR)
 
-[![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
+[![Project Status: Inactive – The project has reached a stable, usable state but is no longer being actively developed; support/maintenance will be provided as time allows.](https://www.repostatus.org/badges/latest/inactive.svg)](https://www.repostatus.org/#inactive)
 
 **Keep the decision after the chat is gone.**
 
@@ -82,7 +82,7 @@ node tools/aidr-lint.mjs --strict 'RECORD_PATH'
 
 A one-position open record can pass with no named claims. That is a useful first result: the question and one real position survive outside the chat, and authority stays with the human. An empty scaffold fails, and strict mode also fails leftover template placeholder text.
 
-Arbitration is a separate step that only the named human performs: they write it, or dictate it for attributed transcription, then set `decided` and `status: arbitrated`. Agents must not author arbitration, invent dissent, or resolve objections on the human's behalf.
+Arbitration is a separate step that only the named human performs: they write it, or dictate it to an agent that names itself as transcriber and gets their approval for any paraphrase, then set `decided` and `status: arbitrated`. Agents must not author arbitration, invent dissent, or resolve objections on the human's behalf.
 
 ## Who this is for
 
@@ -90,7 +90,7 @@ Teams making high-consequence decisions with AI agents (architecture calls, rele
 
 ## What problem it solves
 
-Multi-model tools increasingly surface where models disagree, then the disagreement evaporates into a chat answer. Execution logs record what ran, not who dissented or who decided. AIDR captures independent agent positions, preserved dissent, and required human arbitration in one plain-text file that survives tool changes.
+Multi-model tools increasingly surface where models disagree, and in most of them the disagreement then evaporates into a chat answer. Execution logs record what ran, not who dissented or who decided. AIDR captures independent agent positions, preserved dissent, and required human arbitration in one plain-text file that survives tool changes.
 
 Canonical URL: https://aidr.work/
 
@@ -100,17 +100,17 @@ Canonical URL: https://aidr.work/
 - Positions are written independently, before arbitration, and objections are never deleted.
 - Only a human arbitrates.
 
-A conforming record can carry three claims, checkable by anyone from the file alone:
+A conforming record can carry three claims. Anyone can check their structure from the file alone. Who wrote each part, when, and in what isolation rests on version history and process evidence, not on the file:
 
 - `independent-positions`: two or more positions from distinct providers, recorded before arbitration.
 - `dissent-preserved`: disagreement exists and the arbitration addresses it. A record with no objections does not earn this claim.
-- `human-arbitrated`: a human, not a model, made and signed the decision.
+- `human-arbitrated`: the record names a human arbiter, who made the decision. The linter checks that the names and the decision are there, not who typed them.
 
 For recurring decisions, [RECIPES.md](RECIPES.md) describes an optional position sweep: fan a brief to several providers, assemble the files with `tools/aidr-assemble.mjs`, and lint. It never produces a verdict on its own.
 
 ## Why
 
-Multi-model tools (councils, juries, AI code review) show where models disagree, then the disagreement evaporates into a chat answer. Execution logs tell you what ran. Neither answers the audit question that matters for high-consequence work: who objected before we acted, and who decided. AIDR makes that answer a plain file in your repo. [WHY.md](WHY.md) explains why AIDR refuses model-synthesized verdicts.
+Multi-model tools (councils, juries, AI code review) show where models disagree, and in most of them the disagreement then evaporates into a chat answer. Execution logs tell you what ran. Neither answers the audit question that matters for high-consequence work: who objected before we acted, and who decided. AIDR makes that answer a plain file in your repo. [WHY.md](WHY.md) explains why AIDR refuses model-synthesized verdicts.
 
 ## Documents
 
@@ -119,11 +119,13 @@ Multi-model tools (councils, juries, AI code review) show where models disagree,
 | [SPEC.md](SPEC.md) | Normative format specification |
 | [templates/AIDR-0000-template.md](templates/AIDR-0000-template.md) | Copy-and-fill template (lints clean, shows all claims) |
 | [examples/AIDR-0001-spin-out-aidr-from-turnfile.md](examples/AIDR-0001-spin-out-aidr-from-turnfile.md) | Real record: the decision to create this project, arbitrated 2026-07-02 (accepted as drafted) |
-| [decisions/AIDR-0002-ratify-spec-v0.1.0.md](decisions/AIDR-0002-ratify-spec-v0.1.0.md) | Real multi-model record: ratifying this spec, independent positions from Anthropic, OpenAI, and Google, arbitrated 2026-07-02 |
+| [examples/AIDR-9001-weekly-backups.md](examples/AIDR-9001-weekly-backups.md) | Made-up specimen: a superseded record and [the record that replaced it](examples/AIDR-9002-daily-backups.md) |
+| [decisions/AIDR-0002-ratify-spec-v0.1.0.md](decisions/AIDR-0002-ratify-spec-v0.1.0.md) | Real multi-model record: ratifying this spec, with positions from Anthropic, OpenAI, and Google, arbitrated 2026-07-02. Claude and Codex wrote independently; Gemini disclosed reading Claude's position first |
+| [decisions/AIDR-0007-spec-v1-0-0-clarifications.md](decisions/AIDR-0007-spec-v1-0-0-clarifications.md) | Real record with dissent: the v0.2.0 spec edits, where the arbiter took the second model's wording over the first's |
 | [RECIPES.md](RECIPES.md) | How to produce records mechanically: the runner-agnostic position sweep and worked Ringer example |
 | [WHY.md](WHY.md) | Why AIDR refuses model-synthesized verdicts |
 | [PRIOR_ART.md](PRIOR_ART.md) | Survey of adjacent work and the gap AIDR fills |
-| [INTENT.md](INTENT.md) | Where this project is going |
+| [INTENT.md](INTENT.md) | What this project is for, its design rules, and what was not built |
 | [CONFORMANCE.md](CONFORMANCE.md) | Claim definitions and current fixture coverage |
 | [CHANGELOG.md](CHANGELOG.md) | Notable changes, Keep a Changelog format |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose changes |
@@ -166,7 +168,7 @@ node tools/aidr-lint.mjs --strict decisions/
 
 Use it when a decision involves AI positions and someone will later need to reconstruct why it was made: architecture calls, release gates, security-relevant changes, public claims. Skip it for routine work; a decision record nobody needed is noise.
 
-Need session-scale governance (multiple agents working over time, mailboxes, turn coordination, ownership)? AIDR deliberately does not cover it. [Turnfile](https://turnfile.work/), the full protocol this format distills, was retired on 2026-11-30 and is archived: its v1.0.0 specification and v1.0.1 final release remain readable and forkable as a reference, but it is no longer maintained. AIDR is Turnfile's concept at minimum viable size: one decision, one file. AIDR itself remains active. Need to verify agent-produced changes before merging them? That is a separate tool, [Harnessie](https://harnessie.com/). AIDR is useful on its own; adopting it does not require either.
+Need session-scale governance (multiple agents working over time, mailboxes, turn coordination, ownership)? AIDR deliberately does not cover it. [Turnfile](https://turnfile.work/), the full protocol this format distills, was retired on 2026-11-30 and is archived: its v1.0.0 specification and v1.0.1 final release remain readable and forkable as a reference, but it is no longer maintained. AIDR is Turnfile's concept at minimum viable size: one decision, one file. AIDR itself has been [Inactive](https://www.repostatus.org/#inactive) since 2026-12-27: usable as published and pre-1.0, no longer being actively developed, with support and maintenance as time allows. Need to verify agent-produced changes before merging them? That is a separate tool, [Harnessie](https://harnessie.com/). AIDR is useful on its own; adopting it does not require either.
 
 ## Relationship to AgDR
 

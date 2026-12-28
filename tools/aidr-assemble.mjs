@@ -20,15 +20,22 @@
 //   Anything before the block (author notes, frontmatter) is ignored.
 //   ### Position: <label>      exactly one per file; label must equal the agent key
 //   - agent / model / provider / stance / summary metadata list, then prose (SPEC.md 5.3)
-//   ### Objection: <label> to <ref>   zero or more after the position; routed into the
-//   record's Objections section in the same filename order (SPEC.md 5.4)
+//   ### Objection: <label> to <ref>   zero or more after the position; <label> must be this
+//   file's own agent, since nobody files dissent in another participant's name. Routed into
+//   the record's Objections section in the same filename order (SPEC.md 5.4)
+//
+// The finished record is linted before it is written, so nothing malformed reaches disk.
+// --force replaces an open record with the same filename, never a decided one.
 //
 // The record date comes from --date when given, otherwise from the newest mtime among
 // the input files (deterministic from inputs; no ambient clock read).
 
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { lstatSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseFrontmatter, parseMetaList, POSITION_KEYS, sectionBody, STANCES } from './lib/aidr-core.mjs';
+import {
+  hasContent, isIsoDate, lintText, parseFrontmatter, parseMeta, parseSections, POSITION_KEYS,
+  printable, readText, scan, STANCES,
+} from './lib/aidr-core.mjs';
 
 const USAGE =
   'usage: node tools/aidr-assemble.mjs --id AIDR-NNNN --title "..." --brief <brief.md> ' +
@@ -64,13 +71,13 @@ function quoteYamlScalar(value) {
 }
 
 function usage(msg) {
-  console.error(`aidr-assemble: ${msg}`);
+  console.error(`aidr-assemble: ${printable(msg)}`);
   console.error(USAGE);
   process.exit(2);
 }
 
 function fail(msg) {
-  console.error(`aidr-assemble: ${msg}`);
+  console.error(`aidr-assemble: ${printable(msg)}`);
   process.exit(1);
 }
 
@@ -92,36 +99,46 @@ function parseArgs(argv) {
   return args;
 }
 
+function read(path, what) {
+  try { return readText(path); } catch (e) { return fail(`${what}: ${path}: ${e.message}`); }
+}
+
+const raw = (lines) => lines.map((l) => l.text).join('\n').trim();
+
 function readBrief(path) {
-  let text;
-  try { text = readFileSync(path, 'utf8'); } catch { fail(`cannot read brief: ${path}`); }
-  const brief = { fm: parseFrontmatter(text) ?? {} };
+  const { fields, repeated, body } = parseFrontmatter(read(path, 'brief'));
+  if (repeated.length) fail(`brief frontmatter field repeated: ${repeated[0]} (${path})`);
+  const doc = scan(body);
+  if (doc.unclosed) fail(`${path}: a code block or HTML comment is never closed`);
+  const brief = { fm: fields ?? {} };
   for (const heading of ['Context', 'Question']) {
-    const body = sectionBody(text, heading);
-    if (body === null) fail(`brief missing required section: ${heading} (${path})`);
-    if (!body.trim()) fail(`brief section is empty: ${heading} (${path})`);
-    brief[heading.toLowerCase()] = body.trim();
+    const found = parseSections(doc).filter((s) => s.title === heading);
+    if (found.length === 0) fail(`brief missing required section: ${heading} (${path})`);
+    if (found.length > 1) fail(`brief section appears more than once: ${heading} (${path})`);
+    if (!hasContent(found[0].lines)) fail(`brief section is empty: ${heading} (${path})`);
+    brief[heading.toLowerCase()] = raw(found[0].lines);
   }
   return brief;
 }
 
 function readPositionFile(path) {
-  let text;
-  try { text = readFileSync(path, 'utf8'); } catch { fail(`cannot read position file: ${path}`); }
-  const headings = [...text.matchAll(/^### (Position|Objection): (.+)$/gm)]
-    .map((m) => ({ kind: m[1], name: m[2].trim(), start: m.index }));
-  const posCount = headings.filter((h) => h.kind === 'Position').length;
+  const doc = scan(parseFrontmatter(read(path, 'position file')).body);
+  // Left open, it would swallow or hide every participant assembled after this one.
+  if (doc.unclosed) fail(`${path}: a code block or HTML comment is never closed`);
+  const headings = doc.headings.filter((h) => h.level === 3 && /^(Position|Objection): /.test(h.title));
+  const isPosition = (h) => h.title.startsWith('Position: ');
+  const posCount = headings.filter(isPosition).length;
   if (posCount !== 1) fail(`${path}: expected exactly one "### Position:" block, found ${posCount}`);
-  if (headings[0].kind !== 'Position') fail(`${path}: "### Objection:" appears before the "### Position:" block`);
-  const blocks = headings.map((h, i) => {
-    const end = i + 1 < headings.length ? headings[i + 1].start : text.length;
-    return { ...h, block: text.slice(h.start, end).trim() };
-  });
-  for (const b of blocks) {
-    if (/^## /m.test(b.block)) fail(`${path}: level-2 heading inside the ${b.kind} block would break record sectioning`);
+  if (!isPosition(headings[0])) fail(`${path}: "### Objection:" appears before the "### Position:" block`);
+  if (doc.headings.some((h) => h.level <= 2 && h.line > headings[0].line)) {
+    fail(`${path}: level-1 or level-2 heading inside a block would break record sectioning`);
   }
-  const position = blocks[0];
-  const meta = parseMetaList(position.block);
+  const blocks = headings.map((h, i) => ({
+    name: h.title.replace(/^\w+: /, '').trim(),
+    lines: doc.lines.slice(h.line, headings[i + 1]?.line ?? doc.lines.length),
+  }));
+  const [position, ...objections] = blocks;
+  const { meta } = parseMeta(position.lines, POSITION_KEYS);
   for (const key of POSITION_KEYS) {
     if (!meta[key]) fail(`${path}: Position ${position.name}: missing metadata: ${key}`);
   }
@@ -129,23 +146,31 @@ function readPositionFile(path) {
   if (meta.agent !== position.name) {
     fail(`${path}: Position heading "${position.name}" does not match agent metadata "${meta.agent}"`);
   }
-  return { position: position.block, objections: blocks.slice(1).map((b) => b.block), meta };
+  for (const o of objections) {
+    if (!o.name.startsWith(`${meta.agent} to `)) {
+      fail(`${path}: this file may only file objections as "${meta.agent}" ("### Objection: ${meta.agent} to <reference>"), got "${o.name}"`);
+    }
+  }
+  return { position: raw(position.lines), objections: objections.map((o) => raw(o.lines)), meta };
 }
 
 const args = parseArgs(process.argv.slice(2));
 if (!/^AIDR-\d{4,}$/.test(args.id)) fail(`--id must match AIDR-NNNN: ${args.id}`);
-if (args.date && !/^\d{4}-\d{2}-\d{2}$/.test(args.date)) fail(`--date must be ISO 8601: ${args.date}`);
-if (/[\r\n]/.test(args.title)) fail('--title must be a single line');
+if (args.date && !isIsoDate(args.date)) fail(`--date must be ISO 8601: ${args.date}`);
+const oneLine = (value) => !/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(value);
+if (!oneLine(args.title)) fail('--title must be a single line without control characters');
 const slug = args.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 if (!slug) fail(`--title produces an empty slug: ${args.title}`);
 
 const brief = readBrief(args.brief);
 const arbiter = args.arbiter ?? brief.fm.arbiter;
 if (!arbiter) fail('no arbiter: set "arbiter:" in the brief frontmatter or pass --arbiter (SPEC.md section 4)');
+if (!oneLine(arbiter)) fail('--arbiter must be a single line without control characters');
 
 let entries;
 try { entries = readdirSync(args.positions); } catch { fail(`cannot read positions directory: ${args.positions}`); }
-const files = entries.filter((f) => f.endsWith('.md') && statSync(join(args.positions, f)).isFile()).sort();
+const isFile = (path) => { try { return statSync(path).isFile(); } catch { return fail(`cannot read position file: ${path}`); } };
+const files = entries.filter((f) => f.endsWith('.md') && isFile(join(args.positions, f))).sort();
 if (files.length === 0) fail(`no .md position files in ${args.positions}`);
 
 const positions = [];
@@ -167,8 +192,18 @@ const date = args.date ?? new Date(Math.max(...inputs.map((p) => statSync(p).mti
 let outIsDir = false;
 try { outIsDir = statSync(args.out).isDirectory(); } catch { /* handled below */ }
 if (!outIsDir) fail(`--out is not an existing directory: ${args.out}`);
-const outPath = join(args.out, `${args.id}-${slug}.md`);
-if (existsSync(outPath) && !args.force) fail(`refusing to overwrite existing ${outPath} (pass --force to replace)`);
+const outName = `${args.id}-${slug}.md`;
+const outPath = join(args.out, outName);
+// IDs are allocated once per directory (SPEC.md section 3).
+const taken = readdirSync(args.out).find((f) => f !== outName && f.startsWith(args.id) && /^[-.]/.test(f.slice(args.id.length)));
+if (taken) fail(`${args.id} is already used by ${taken}; choose the next unused number`);
+let existing;
+try { existing = lstatSync(outPath, { throwIfNoEntry: false }); } catch (e) { fail(`cannot write ${outPath} (${e.code})`); }
+if (existing && !existing.isFile()) fail(`refusing to write: ${outPath} is not a regular file`);
+if (existing && !args.force) fail(`refusing to overwrite existing ${outPath} (pass --force to replace)`);
+if (existing && parseFrontmatter(read(outPath, 'existing record')).fields?.status !== 'open') {
+  fail(`refusing to replace ${outPath}: only an open record can be replaced; supersede a decided one with a new record`);
+}
 
 const frontmatter = [
   '---',
@@ -176,7 +211,7 @@ const frontmatter = [
   `title: ${quoteYamlScalar(args.title)}`,
   'status: open',
   `date: ${date}`,
-  `arbiter: ${arbiter}`,
+  `arbiter: ${quoteYamlScalar(arbiter)}`,
   `tags: ${brief.fm.tags ?? '[]'}`,
   '---',
 ].join('\n');
@@ -194,5 +229,12 @@ const parts = [
 if (objections.length) parts.push(objections.join('\n\n'));
 parts.push('## Arbitration', '- decided_by:\n- date:\n- decision:');
 
-writeFileSync(outPath, `${frontmatter}\n${parts.join('\n\n')}\n`);
+const record = `${frontmatter}\n${parts.join('\n\n')}\n`;
+const check = lintText(record, outName);
+if (check.errors.length) fail(`the assembled record would not conform, nothing written: ${check.errors.join('; ')}`);
+if (check.positions !== positions.length || check.objections !== objections.length) {
+  fail(`the assembled record would show ${check.positions} of ${positions.length} positions and ${check.objections} of ${objections.length} objections, nothing written`);
+}
+// 'wx' also refuses a file or link that appeared since the check above.
+try { writeFileSync(outPath, record, { flag: existing ? 'w' : 'wx' }); } catch (e) { fail(`cannot write ${outPath} (${e.code})`); }
 console.log(`wrote ${outPath} (${positions.length} positions, ${providers.size} providers, ${objections.length} objections)`);

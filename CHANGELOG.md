@@ -7,11 +7,39 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Turnfile relationship reconciled to Turnfile's retirement on 2026-11-30: README, RECIPES.md, INTENT.md, the landing page and `llms.txt`/`llms-full.txt` now describe Turnfile as an archived reference (v1.0.0 specification, v1.0.1 final release, readable and forkable) instead of a maintained graduation target. Links to https://turnfile.work/ are kept. AIDR's status, scope and SPEC.md are unchanged
+- SPEC.md v0.2.0, ratified in [AIDR-0007](decisions/AIDR-0007-spec-v1-0-0-clarifications.md). An agent may transcribe the arbiter's dictation if the section names the transcriber and identifies paraphrased passages, which the arbiter must approve first. `decided_by` may be a shorter form of the arbiter's name. The arbiter's replies to objections belong in the Arbitration prose. Section 7 now says only the structure behind a claim is verifiable from the file alone. Records written against v0.1.0 stay valid under it
+- INTENT.md lists what must be settled before v1.0.0, and CONFORMANCE.md says what `independent-positions` does not check
+- Project status is now Inactive ([repostatus.org](https://www.repostatus.org/#inactive)) as of 2026-12-27, previously WIP: usable as published and pre-1.0, no longer being actively developed, with support and maintenance as time allows. README, INTENT.md, SECURITY.md, SUPPORT.md, the landing page and `llms.txt`/`llms-full.txt` say so
+- Turnfile relationship reconciled to Turnfile's retirement on 2026-11-30: README, RECIPES.md, INTENT.md, the landing page and `llms.txt`/`llms-full.txt` now describe Turnfile as an archived reference (v1.0.0 specification, v1.0.1 final release, readable and forkable) instead of a maintained graduation target. Links to https://turnfile.work/ are kept. AIDR's scope and SPEC.md are unchanged
+- INTENT.md closes out delivery surfaces 2 to 5 (MCP server, GitHub Action, second-opinion SDK, CI governance gate) as not built, each with its reason and what would restart it. PRIOR_ART.md, PROJECT_CONTEXT.md, CLAUDE.md and `audits/delivery-surface-design.md` match
+- AgDR interop recorded as declined by the AgDR maintainer on 2026-09-20 in INTENT.md, PRIOR_ART.md, PROJECT_CONTEXT.md and `llms-full.txt`. The ADR org listing and FINOS AIR mapping are recorded as not done
+
+### Security
+
+These fixes tighten the reference tools to the rules already in SPEC.md v0.1.0; they do not change the format. A record that passed before can fail now if it broke a rule the linter did not check.
+
+- `aidr-lint` no longer succeeds when it checked nothing. An empty directory, a misnamed record or a missing path fails, and records in a subfolder are reported as not checked
+- `aidr-lint` no longer loses dissent. A heading inside a code block used to end the section, dropping every later position while the record still passed. Repeated fields, sections or metadata, sections out of order, Position headings outside Positions and headings with unclear structure now fail. Positions inside an HTML comment no longer count
+- `human-arbitrated` and `dissent-preserved` are no longer awarded when `decided_by` is not the arbiter, the arbiter is a recorded agent, an objection is empty, or recorded dissent has no arbitration prose
+- `aidr-lint` rejects impossible dates, a heading that differs from `agent`, repeated agent labels, duplicate IDs in one directory, a filename whose number differs from `id`, a partly filled Arbitration section on an open record, and a `superseded_by` that is not another record ID
+- `aidr-assemble` rejects an objection filed in another participant's name, a code block or comment left open, a line break in `--arbiter`, and an ID already used in the output directory. It lints the record before writing it, does not write through a symlink, and `--force` replaces only an open record
+- Control codes in a record or path are escaped before they reach the terminal
+- The RECIPES.md gate matched `independent-positions` in a filename. It now matches only the earned claims
+
+### Added
+
+- CONTRIBUTING.md settles its open question: an agent may make purely mechanical metadata fixes to an open record, named in the commit message, and never to a decided one
+- `examples/AIDR-9001` and `AIDR-9002`: made-up specimens showing a superseded record and its replacement, with `examples/README.md` saying which examples are real
 
 ### Fixed
 
+- Claims that did not match the evidence: README, CONFORMANCE.md and the site now say the structure of a claim is checkable from the file alone, not who wrote it or when; AIDR-0002 is described as having two independent positions plus one that disclosed reading another; INTENT.md points to SPEC.md for conformance, lists the first tenet, and no longer says every decision has independent positions
+- PRIOR_ART.md updated on 2026-12-27. Caucus, Tokonomix Council MCP, AI Counsel and DCP-07 added, and the entries for Council AI and llmcouncil.ai updated. The conclusion is narrower: no other single-file markdown format was found that requires both preserved dissent and a human decision
+- `assistant-guide.txt` failed outside an AIDR checkout and in a repository without `decisions/`. It now creates the directory, asks for the checkout path, and does not overwrite an existing record
+- Records with Windows line endings or a byte-order mark are accepted. Invalid UTF-8 is rejected
+- A missing path or mistyped option prints one line instead of a stack trace. Usage errors from `aidr-lint` exit 2
 - INTENT.md now identifies tracked AIDR-0006 as open and awaiting its named human arbiter, correcting the claim that no tracked governance record awaited arbitration. The decision record and its positions and objections are unchanged.
+- `decisions/README.md` lists AIDR-0006, which was missing from its table. `audits/README.md` indexes the five AIDR-0006 review packets and no longer calls them untracked
 
 ## [0.3.0] - 2026-09-22
 

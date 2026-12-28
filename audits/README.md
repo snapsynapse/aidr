@@ -17,7 +17,7 @@ Two rules apply to everything here:
 
 | Document | Use it for |
 |---|---|
-| [handoff-relevance-2026-09-05.md](handoff-relevance-2026-09-05.md) | **The execution pointer.** Disposition of every processed handoff and the current bounded work packet. Named as authoritative by `INTENT.md`. |
+| [handoff-relevance-2026-09-05.md](handoff-relevance-2026-09-05.md) | Disposition of the handoffs processed by 2026-09-05, and the work packet as it stood then. Its remaining step toward the MCP server was closed out in `INTENT.md` on 2026-12-27. |
 | [release-state-2026-09-05.json](release-state-2026-09-05.json) | Machine-readable release step state. All steps complete as of the v0.3.0 publication on 2026-09-22; see `correction_note` for what this file previously got wrong. |
 | [release-readiness-2026-09-05.md](release-readiness-2026-09-05.md) | The publication sequence and its prerequisites. Carries a 2026-09-22 correction at the top. The candidate it describes shipped as v0.3.0 on 2026-09-22, not as 0.2.1. |
 
@@ -29,7 +29,7 @@ These are appendices. They record how something was checked, and carry no open i
 |---|---|
 | [accessibility-2026-09-05.md](accessibility-2026-09-05.md) | axe-core results for the landing pages. Self-limited: ran against local renders, not the deployment, and claims no WCAG conformance. |
 | [surface-consistency-2026-09-05.md](surface-consistency-2026-09-05.md) | Cross-surface wording corrections already landed. |
-| [delivery-surface-design.md](delivery-surface-design.md) | Deferred phase 2-5 surface contracts. `INTENT.md` is explicit that these are design input, not implementation authority. |
+| [delivery-surface-design.md](delivery-surface-design.md) | Contracts for the phase 2-5 surfaces, none of which was built. `INTENT.md` records why. Design input, not implementation authority. |
 
 ## Superseded
 
@@ -37,15 +37,24 @@ These are appendices. They record how something was checked, and carry no open i
 |---|---|
 | [handoff-relevance-2026-07-21.md](handoff-relevance-2026-07-21.md) | Replaced by the 2026-09-05 audit, which states it is a dated assessment rather than the current queue. Kept as history. |
 
-## Untracked material
+## Review packets for AIDR-0006
 
-Some files in this directory are deliberately not under version control: review packets
-belonging to a cross-entity decision that is still open and is not part of this
-repository's governance inventory. They are absent from a clean clone, which is
-intentional. Do not stage them to make an inventory look complete.
+These five files are the working material behind
+[AIDR-0006](../decisions/AIDR-0006-evaluate-provisional-aggregated-intelligence-claims.md),
+which is still `open`. They were untracked until 2026-10-11 and have been tracked since.
+They come from three separate review efforts on the same two claims, so they overlap and
+use different packet wording. None of them is an arbitration.
 
-This means a local `ls` of this directory can show more files than `git ls-files` does.
-That is expected. Anything not listed in the tables above is untracked working material.
+| Document | Use it for |
+|---|---|
+| [aidr-0006-antigravity-evaluation-2026-09-05.md](aidr-0006-antigravity-evaluation-2026-09-05.md) | Antigravity's own evaluation, the source of its position in AIDR-0006. |
+| [aggregated-intelligence-antigravity-decision-packet-2026-09-05.md](aggregated-intelligence-antigravity-decision-packet-2026-09-05.md) | Antigravity's decision packet. |
+| [aggregated-intelligence-claude-reviewer-packet-2026-09-05.md](aggregated-intelligence-claude-reviewer-packet-2026-09-05.md) | The separate packet given to the Claude reviewer. |
+| [aggregated-intelligence-claude-decision-packet-2026-09-05.md](aggregated-intelligence-claude-decision-packet-2026-09-05.md) | Claude's decision packet, including how the three efforts collided. |
+| [aggregated-intelligence-codex-decision-packet-2026-09-05.md](aggregated-intelligence-codex-decision-packet-2026-09-05.md) | Codex's decision packet. |
+
+Several links in these files and in AIDR-0006 point to private notes on the Maintainer's
+machine and will not open for anyone else.
 
 ## Adding an audit
 

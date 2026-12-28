@@ -26,9 +26,14 @@ Exit 0 when every check passes, 1 otherwise. Zero dependencies (Node built-ins o
 - `fixtures/invalid/` — one record per error branch in the linter. Each MUST fail, and
   its filename names the rule under test. `AIDR-99-bad-id.md` deliberately carries a
   malformed id; its filename matches that id so only the id-format rule fires.
+  `AIDR-01341-filename-number-differs.md` carries id `AIDR-0134` on purpose.
 - `fixtures/valid/` — purpose-built records that MUST pass with a stated claim set.
+- Command-line cases (nothing to check, duplicate IDs, bad paths, line endings, control
+  codes, large input) are built in a throwaway temp dir by `run.mjs`, because git or an
+  editor could normalize them as files.
 - `fixtures/assemble/` — inputs for the assemble tool suite: a brief, a good positions
-  dir (two providers, one embedded objection), and two malformed positions dirs. The
+  dir (two providers, one embedded objection), and two malformed positions dirs. Hostile
+  inputs are built on the fly. The
   suite writes assembled output to a throwaway temp dir, never to `decisions/`, and
   is also runnable standalone: `node tests/assemble.test.mjs`.
 - The suite also re-checks shipped records/templates in the repo (`examples/`,

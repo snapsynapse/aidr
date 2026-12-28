@@ -7,8 +7,12 @@
 
 Canonical: https://aidr.work/
 Repository: https://github.com/snapsynapse/aidr
-Updated: 2026-11-30
-Repository release: 0.3.0 (specification remains 0.1.0)
+Updated: 2026-12-27
+Repository release: 0.3.0
+Specification: 0.2.0 (ratified 2026-12-27)
+Project status: Inactive since 2026-12-27 (usable as published and
+pre-1.0, no longer being actively developed; support and maintenance as time
+allows)
 
 ## What AIDR is
 
@@ -20,7 +24,8 @@ them, in one plain markdown file that survives tool changes.
 AIDR answers two questions that execution logs and chat transcripts answer
 poorly: who objected before we acted, and who had the authority to resolve the
 disagreement. Multi-model tools (councils, juries, AI code review) increasingly
-show where models disagree, then the disagreement evaporates into a chat answer.
+show where models disagree, and in most of them the disagreement then evaporates
+into a chat answer.
 Execution logs record what ran. Neither preserves dissent or arbitration. AIDR
 makes that a plain file in the adopter's repo.
 
@@ -32,7 +37,11 @@ a decision matters. The optional linter uses only Node.js built-ins.
 - AIDR: one markdown file recording one consequential decision made with AI agents.
 - independent-positions: two or more positions from distinct providers, recorded before arbitration.
 - dissent-preserved: disagreement exists in the record and the arbitration addresses it; dissent is never deleted.
-- human-arbitrated: a human, not a model, made and signed the decision.
+- human-arbitrated: the record names a human arbiter, who made the decision.
+
+Anyone can check the structure of these claims from the file alone. Who wrote
+each part, when, and in what isolation rests on version history and process
+evidence.
 
 ## Design rules
 
@@ -40,7 +49,8 @@ a decision matters. The optional linter uses only Node.js built-ins.
 2. Plain markdown plus YAML frontmatter. Readable and writable without tooling.
 3. Positions are first-class. A dissenting position is not an error state.
 4. Dissent is never deleted. Records are superseded, not rewritten.
-5. Arbitration is human. An agent MUST NOT author the Arbitration section.
+5. Arbitration is human. An agent MUST NOT author the Arbitration section, but
+   MAY transcribe what the arbiter dictates.
 6. Vendor-neutral. No field requires any particular model, provider, or runtime.
 
 ## File conventions
@@ -71,7 +81,9 @@ is superseded), `tags`.
   objection, naming a concrete failure mode; never removed once recorded.
 - Arbitration (required when arbitrated or superseded): authored by the human
   `arbiter`, with `decided_by`, `date`, `decision`, and prose that addresses
-  every recorded objection (accepted, rejected with reason, or deferred).
+  every recorded objection (accepted, rejected with reason, or deferred). A transcribed section MUST name
+  the transcriber and identify paraphrased passages, which the arbiter MUST
+  approve first. `decided_by` MAY be a shorter form of the arbiter's name.
 - Evidence (optional): links to supporting material and what each link establishes.
 
 ## Adopt in 60 seconds
@@ -116,8 +128,8 @@ decided with accountability. Full essay: https://aidr.work/why.html
 
 ## Conformance
 
-`CONFORMANCE.md` states the testable rules; `tools/aidr-lint.mjs` is the
-reference checker; `tests/run.mjs` is the conformance suite (valid + invalid
+`SPEC.md` defines conformance; `CONFORMANCE.md` reports on it;
+`tools/aidr-lint.mjs` is the reference checker; `tests/run.mjs` is the conformance suite (valid + invalid
 fixtures). Conformance verifies form, not the quality of a decision.
 
 ## Relationship to other work
@@ -127,12 +139,13 @@ fixtures). Conformance verifies form, not the quality of a decision.
   Turnfile's concept at minimum viable size: one decision, one file. Turnfile
   was retired on 2026-11-30 and its repository archived; the v1.0.0
   specification and v1.0.1 final release remain readable and forkable as a
-  reference, but it is no longer maintained. AIDR remains active. Lineage is by
+  reference, but it is no longer maintained. Lineage is by
   citation, not shared code.
 - AgDR (https://github.com/me2resh/agent-decision-record): documents one AI
   coding agent's decision mid-session. Complementary — AIDR records several
-  agents' independent positions plus required human arbitration. Interop
-  proposed in issue #8 (cross-linking + shared frontmatter keys):
+  agents' independent positions plus required human arbitration. Interop was
+  proposed in issue #8 on 2026-07-02 and declined by the AgDR maintainer on
+  2026-09-20; AgDR stays independent:
   https://github.com/me2resh/agent-decision-record/issues/8
 - ADR / MADR: direct ancestors; AIDR copies the one-template, no-runtime
   adoption model and adds positions, preserved dissent, and human arbitration.

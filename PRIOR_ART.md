@@ -1,13 +1,15 @@
 ---
 title: "AIDR Prior Art Survey"
-version: "0.1.1"
-last_updated: 2026-07-21
+version: "0.2.0"
+last_updated: 2026-12-27
 description: "What already exists near AIDR, what each covers, and the gap AIDR fills."
 tags: [aidr, prior-art, research]
 ---
 # Prior art survey
 
-Surveyed 2026-07-01 (Perplexity sonar-pro plus direct repository verification). Conclusion up front: no existing format records multiple independent AI model positions, preserved dissent, and required human arbitration in a portable plain-text artifact. That intersection is the gap AIDR fills. Everything below is either an ancestor, a complement, or an adjacent product that proves demand without producing a durable record.
+Surveyed 2026-07-01 (Perplexity sonar-pro plus direct repository verification). On 2026-12-27 Council AI, llmcouncil.ai, Caucus, Tokonomix Council MCP, AI Counsel and DCP-07 were checked against their own pages; other entries stand as first surveyed. The search was not exhaustive.
+
+Conclusion up front: we found no other single-file markdown format that requires both preserved dissent and a human decision. That intersection is the gap AIDR fills. Parts of it are no longer rare. Since the first survey, tools have appeared that keep a durable record of model dissent, and at least one protocol defines objection records with human appeal. The ones found differ from AIDR in who decides, or in needing a runtime or protocol to produce the record.
 
 ## Decision record formats (ancestors and complements)
 
@@ -21,13 +23,16 @@ Surveyed 2026-07-01 (Perplexity sonar-pro plus direct repository verification). 
 
 ## Multi-model councils and juries (adjacent products)
 
-These prove demand for inter-model disagreement but none produces a portable governance artifact; disagreement lives in a product UI or an API response and evaporates.
+These prove demand for inter-model disagreement. Most keep it in a product UI or an API response. Some now export or log it, but a model or a vote still produces the verdict.
 
 | Project | What it is | Gap AIDR fills |
 |---|---|---|
-| [Council AI](https://council-ai.app/) | Hosted multi-provider council (27+ models), consensus scoring, MCP server | Hosted, ephemeral; no file, no arbitration record |
+| [Council AI](https://council-ai.app/) | Hosted multi-provider council (up to 10 of 21 models at once), agreement score, MCP server; verdict and listed disagreements download as Word, PDF or Markdown | A moderator model writes the verdict; no human arbitration record |
 | Perplexity Model Council | Three models in parallel, synthesis highlights agreement and disagreement | Product feature; output is a chat answer |
-| [llmcouncil.ai](https://llmcouncil.ai/) | Independent multi-model answers, peer review, visible disagreement, final verdict | Verdict is model-synthesized, not human-arbitrated; no durable record |
+| [llmcouncil.ai](https://llmcouncil.ai/) | In July 2026: independent multi-model answers, peer review, final verdict. By December 2026: a general assistant that picks one model per question, with multiple models on a higher plan | No human-arbitrated record described |
+| [Caucus](https://github.com/srinath-jukanti/caucus) | Local open-source tool, first released 2026-07-12. Agents argue in parallel and a chair weighs them. Every position and the overruled dissent go into a hash-chained JSONL log with its own published record format | Closest on durable dissent, and its log is tamper-evident where AIDR relies on version history. The chair is a model; no human arbiter is required, and the record comes from the tool |
+| [Tokonomix Council MCP](https://www.npmjs.com/package/tokonomix-council-mcp) | MCP server, first published 2026-06-07 and missed by the first survey. Blind parallel answers, an independent judge model, disagreement detection, and a tool that relays a human verdict as feedback | The judge is a model; the human verdict is feedback to a hosted service, not the decision of record |
+| [AI Counsel](https://github.com/blueman82/ai-counsel) | Open-source MCP server for multi-round deliberation; saves transcripts and a queryable decision graph | Models vote; no human arbitration |
 | [Karpathy llm-council](https://github.com/karpathy/llm-council) | OSS prototype: council answers, anonymous peer ranking, chairman synthesis | Prototype pattern; same gaps, and chairman is a model, not a human |
 | Council Mode (arXiv 2604.02923) | Research: heterogeneous parallel experts, synthesis enumerating consensus, disagreements, unique findings | Research architecture; AIDR is the artifact such systems could emit |
 | Replacing Judges with Juries (Cohere) and multiagent debate literature | Evaluation research using model panels | Aggregate judgment is the output; disagreement is internal |
@@ -42,16 +47,17 @@ Execution-layer tools mechanically verify what ran and whether checks passed. AI
 
 ## Code review tools
 
-CodeRabbit, Qodo/PR-Agent, Greptile, Ellipsis, and Copilot code review are single-model or single-provider per repo as of mid-2026. None runs heterogeneous model families on the same diff and surfaces inter-model disagreement as the product. That gap is the target of the planned AIDR GitHub Action (see the roadmap in INTENT.md).
+CodeRabbit, Qodo/PR-Agent, Greptile, Ellipsis, and Copilot code review are single-model or single-provider per repo as of mid-2026. None runs heterogeneous model families on the same diff and surfaces inter-model disagreement as the product. An AIDR GitHub Action was proposed for that gap and not built (see the roadmap in INTENT.md).
 
 ## Governance and audit standards
 
 - FINOS AIR requires human approval before agent actions and detailed audit logging in financial services; a normative hook AIDR conformance claims can cite, and a candidate contribution venue.
-- MCP governance today is gateways, registries, and policy layers (MCPManager, Tyk guidance). No MCP server records positions, objections, and arbitration; that gap is the target of the planned AIDR MCP server.
+- MCP governance today is gateways, registries, and policy layers (MCPManager, Tyk guidance). Deliberation servers now exist that save positions and disagreement (see Tokonomix and AI Counsel above). We found none that records a human arbiter's decision over them; an AIDR MCP server was proposed for that gap and not built (see the roadmap in INTENT.md).
+- [DCP-07](https://docs.dcp-ai.org/specs/DCP-07/) (Conflict Resolution, part of the DCP-AI protocol) defines signed dispute and objection records and escalation from negotiation to arbitration panels to human appeal. It resolves conflicts between running agents and needs the protocol; human judgment is the last step rather than required for every decision.
 - No project was found using git commit trailers or git notes for AI decision provenance. Open space.
 
 ## Contribute-over-compete posture
 
-- AgDR: interop issue [#8](https://github.com/me2resh/agent-decision-record/issues/8) opened 2026-07-02, proposing cross-links and compatible overlapping frontmatter keys. Credit in SPEC.md section 9 is complete.
-- ADR org (adr.github.io): once AIDR is stable, propose a listing alongside MADR and DRF as a related format.
-- FINOS AIR: map AIDR conformance claims (human-arbitrated, dissent-preserved) to AIR mitigation controls and propose AIDR as an evidence format.
+- AgDR: interop issue [#8](https://github.com/me2resh/agent-decision-record/issues/8) opened 2026-07-02, proposing cross-links and compatible overlapping frontmatter keys. The AgDR maintainer declined on 2026-09-20 and closed the issue; AgDR stays independent. Credit in SPEC.md section 9 is complete.
+- ADR org (adr.github.io): the idea was to propose a listing alongside MADR and DRF as a related format. Not done.
+- FINOS AIR: the idea was to map AIDR conformance claims (human-arbitrated, dissent-preserved) to AIR mitigation controls and propose AIDR as an evidence format. Not done.
