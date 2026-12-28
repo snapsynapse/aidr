@@ -1,6 +1,6 @@
 ---
 title: "AIDR INTENT"
-version: "0.1.17"
+version: "0.1.18"
 last_updated: 2026-12-27
 status: inactive
 description: "Component-level strategy for AIDR as the minimal single-artifact expression of Turnfile's governance concept, plus the delivery-surface roadmap built on it."
@@ -108,7 +108,15 @@ AIDR-0004 resolved the distribution-home decision on 2026-07-05: the canonical h
 
 ## Open decisions (Maintainer)
 
-[AIDR-0006](decisions/AIDR-0006-evaluate-provisional-aggregated-intelligence-claims.md), evaluating provisional Aggregated Intelligence claims, is tracked with `status: open`. It contains model positions and objections but no arbitration; it awaits Sam Rogers, the named human arbiter. Five review packets behind it are tracked and indexed in [audits/README.md](audits/README.md); other review material stays private. None of that material resolves the decision. CONTRIBUTING.md separately retains an unresolved procedural question about mechanical metadata edits; that does not authorize changes to existing records. A second question is open: README and the skill let an agent transcribe a decision the human dictates, as AIDR-0001 and AIDR-0004 did, while SPEC.md section 5.5 does not mention it. The Ringer worked example is public. The later delivery surfaces are closed out in the roadmap above, with the gate evidence as of 2026-12-27.
+[AIDR-0006](decisions/AIDR-0006-evaluate-provisional-aggregated-intelligence-claims.md), evaluating provisional Aggregated Intelligence claims, is tracked with `status: open`. It contains model positions and objections but no arbitration; it awaits Sam Rogers, the named human arbiter. Five review packets behind it are tracked and indexed in [audits/README.md](audits/README.md); other review material stays private. None of that material resolves the decision. The question about mechanical metadata edits was settled by the Maintainer on 2026-12-27 and is recorded in CONTRIBUTING.md. SPEC.md v0.2.0 was ratified the same day by [AIDR-0007](decisions/AIDR-0007-spec-v1-0-0-clarifications.md). The Ringer worked example is public. The later delivery surfaces are closed out in the roadmap above, with the gate evidence as of 2026-12-27.
+
+Not v1.0.0 yet. AIDR-0007 kept the specification below 1.0. These need settling first:
+- `independent-positions` promises more than it checks. A record earns it when a position says it was formed after reading another, when the second provider is `human`, or when the second position abstains.
+- A record does not say which specification version it follows, although records stay valid under the version they were written against.
+- A decided record has no correction rule. AIDR-0002 and AIDR-0004 carry dead links that nobody may fix. SPEC.md section 6 also calls a decided record append-only except for `superseded_by`, then lets `status` change.
+- The v0.2.0 transcription rule has been used once, in AIDR-0007 itself. Every decided record known to this project has the same arbiter, and no real record has been superseded.
+
+The project is Inactive, so these may stay open. The first three each need a decision record.
 
 Resolved: AgDR interop outreach opened 2026-07-02 as [me2resh/agent-decision-record#8](https://github.com/me2resh/agent-decision-record/issues/8) (cross-linking plus shared-frontmatter-key alignment; contribute-over-compete, no ask for AgDR to change its model). The AgDR maintainer declined the proposal on 2026-09-20. Opening the issue was the last unmet phase-1 gate, so aidr graduated `incubating` -> `active` in `portfolio.yaml` the same day. SPEC.md v0.1.0 ratified 2026-07-02 via [AIDR-0002](decisions/AIDR-0002-ratify-spec-v0.1.0.md) (`status: draft` to `status: ratified`), the first multi-model record: positions from Anthropic (Claude), OpenAI (Codex), and Google (Gemini, after reading Claude's), all recommending, arbitrated by the Maintainer. This clears the phase-1 ratification gate in the delivery-surface roadmap. AIDR-0001 arbitrated 2026-07-02 (accepted as drafted). Name confirmed "AI Decision Records (AIDR)"; canonical URL https://aidr.work/ (purchased 2026-07-02). Repo `snapsynapse/aidr` created 2026-07-02 and flipped public 2026-07-02 (the "Prepare repo for public release" commit); the manifest note and this section reconciled to the public state the same day. aidr.work landing page went live 2026-07-02 (HTTPS enforced, DNS verified against all four expected IPs, assistant-guide.txt confirmed served byte-identical at the canonical `.well-known` path). Portfolio membership: aidr is a standalone `spec`-role component in `portfolio.yaml` (not a Turnfile surface — lineage is by citation, not shared code), admitted 2026-07-02 and graduated to active the same day.
 
@@ -127,7 +135,8 @@ Deviations from `0_Across/Repo Standards.md`, each with reason and status:
 
 ## Changelog
 
-- 2026-12-27 v0.1.17 - Corrected statements that did not match the evidence: which decisions have AIDRs and independent positions, where conformance is defined, the missing first tenet, and Codex use of the skill. Recorded the open question about transcribed arbitration.
+- 2026-12-27 v0.1.18 - SPEC.md v0.2.0 ratified via AIDR-0007. Listed what must be settled before v1.0.0.
+- 2026-12-27 v0.1.17 - Corrected statements that did not match the evidence: which decisions have AIDRs and independent positions, where conformance is defined, the missing first tenet, and Codex use of the skill. Recorded the Maintainer's answers on mechanical metadata edits and on four SPEC.md questions, later decided in AIDR-0007.
 - 2026-12-27 v0.1.16 - Closed out delivery surfaces 2 to 5 as not built, each with its reason and restart condition, against gate evidence checked the same day. Recorded that the AgDR maintainer declined interop on 2026-09-20, and that the ADR org listing and FINOS AIR mapping were not done. Project status changed from WIP to Inactive by Maintainer decision the same day; the latest release is v0.3.0 and the specification v0.1.0. The format, SPEC.md and AIDR-0006 are unchanged.
 
 - 2026-12-02 v0.1.15 - Corrected the open-decisions description to identify tracked AIDR-0006 as awaiting human arbitration. The decision record, positions, objections, format and delivery-surface gates are unchanged.

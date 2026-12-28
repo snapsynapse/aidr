@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-AIDR is pre-1.0 and Inactive (no longer actively developed). Security-relevant fixes are made on `main` as time allows; the specification is ratified at v0.1.0.
+AIDR is pre-1.0 and Inactive (no longer actively developed). Security-relevant fixes are made on `main` as time allows; the specification is ratified at v0.2.0.
 
 ## Reporting a Vulnerability
 

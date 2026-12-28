@@ -8,7 +8,8 @@
 Canonical: https://aidr.work/
 Repository: https://github.com/snapsynapse/aidr
 Updated: 2026-12-27
-Repository release: 0.3.0 (specification remains 0.1.0)
+Repository release: 0.3.0
+Specification: 0.2.0 (ratified 2026-12-27)
 Project status: Inactive since 2026-12-27 (usable as published and
 pre-1.0, no longer being actively developed; support and maintenance as time
 allows)
@@ -48,7 +49,8 @@ evidence.
 2. Plain markdown plus YAML frontmatter. Readable and writable without tooling.
 3. Positions are first-class. A dissenting position is not an error state.
 4. Dissent is never deleted. Records are superseded, not rewritten.
-5. Arbitration is human. An agent MUST NOT author the Arbitration section.
+5. Arbitration is human. An agent MUST NOT author the Arbitration section, but
+   MAY transcribe what the arbiter dictates.
 6. Vendor-neutral. No field requires any particular model, provider, or runtime.
 
 ## File conventions
@@ -79,7 +81,9 @@ is superseded), `tags`.
   objection, naming a concrete failure mode; never removed once recorded.
 - Arbitration (required when arbitrated or superseded): authored by the human
   `arbiter`, with `decided_by`, `date`, `decision`, and prose that addresses
-  every recorded objection (accepted, rejected with reason, or deferred).
+  every recorded objection (accepted, rejected with reason, or deferred). A transcribed section MUST name
+  the transcriber and identify paraphrased passages, which the arbiter MUST
+  approve first. `decided_by` MAY be a shorter form of the arbiter's name.
 - Evidence (optional): links to supporting material and what each link establishes.
 
 ## Adopt in 60 seconds

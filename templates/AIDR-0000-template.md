@@ -51,7 +51,7 @@ Concrete failure mode, contradiction, or risk. Generic preference belongs in Pos
 - date: 2026-01-02
 - decision: One sentence stating what was decided.
 
-Human-authored rationale. Must address every objection above: accepted, rejected with reason, or deferred with a named follow-up. While status is open, leave this section empty (heading only) and omit the decided frontmatter field.
+Human-authored rationale. Must address every objection above: accepted, rejected with reason, or deferred with a named follow-up. If an agent transcribes it, name the transcriber and identify any paraphrased passages, which the arbiter must approve first. While status is open, leave this section empty (heading only) and omit the decided frontmatter field.
 
 ## Evidence
 

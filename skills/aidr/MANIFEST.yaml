@@ -1,6 +1,6 @@
 bundle: aidr
-bundle_version: 1.0.1
-bundle_date: 2026-09-05
+bundle_version: 1.1.0
+bundle_date: 2026-12-27
 description: >
   Agent-agnostic skill teaching the AIDR (AI Decision Records) mechanics:
   open a record from the template, record an independent position, file
@@ -56,12 +56,12 @@ deployments:
 files:
   - path: SKILL.md
     role: skill
-    version: 2
-    hash: sha256:42aa59788c249f294983ea6ab0497af252a7d1d62e6b9373f2ffbf10316c8995
+    version: 3
+    hash: sha256:9796689b23c221aeab79cc1b22fee2a8f5ea1ef9229a30eb74eb82c2065ffa6d
     note: >
-      Version 2 clarifies incomplete scaffolds, external checkout discovery,
-      and structural claim limits. Minimal portable frontmatter retained.
+      Version 3 follows SPEC.md v0.2.0 on transcribing the arbiter's dictation.
+      Minimal portable frontmatter retained.
   - path: CHANGELOG.md
     role: reference
-    version: 2
-    hash: sha256:69704e78d83a6bed32c28974a1c86c9b9b6470f1822f39e36c0397ffebaf82ad
+    version: 3
+    hash: sha256:0240d0f97322c03e151c539b823ff9700c06aa1aec7d3938cf873ad79ba64835

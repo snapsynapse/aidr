@@ -3,7 +3,8 @@
 > One-file AI decision records with human arbitration
 
 Updated: 2026-12-27
-Repository release: 0.3.0 (specification remains 0.1.0)
+Repository release: 0.3.0
+Specification: 0.2.0 (ratified 2026-12-27)
 Project status: Inactive since 2026-12-27 (usable as published and pre-1.0, no longer being actively developed; support and maintenance as time allows)
 
 Multi-model tools increasingly show you where models disagree, and in most of them the disagreement then evaporates into a chat answer. Execution logs tell you what ran. Neither answers who objected before we acted, and who decided. AIDR makes that answer a plain file in your repo.

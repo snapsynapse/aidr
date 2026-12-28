@@ -15,7 +15,7 @@ AIDR (AI Decision Records) is a single-file markdown format for recording conseq
 
 ## Directory layout
 
-- `SPEC.md` — normative format specification (ratified v0.1.0).
+- `SPEC.md` — normative format specification (ratified v0.2.0).
 - `templates/AIDR-0000-template.md` — copy-and-fill template for new records.
 - `decisions/` — real, tracked AIDR records for this repo's own decisions (AIDR-0002 onward). `decisions/README.md` explains the numbering, why AIDR-0001 sits in `examples/`, and that record IDs are repository-scoped.
 - `examples/` — worked examples not treated as this repo's own governance records: AIDR-0001 (real) and AIDR-9001/9002 (made-up specimens showing supersession).
@@ -36,7 +36,7 @@ AIDR (AI Decision Records) is a single-file markdown format for recording conseq
 - Only a human may write the Arbitration section and resolve dissent — this is a hard design invariant, repeated across README, INTENT.md, and the skill.
 - Records carry three checkable conformance claims: `independent-positions`, `dissent-preserved`, `human-arbitrated`.
 - Vendor neutrality: no field names a specific provider as required.
-- New decisions go in `decisions/`, numbered sequentially from the current highest (`AIDR-0006` is the latest as of this assessment; `AIDR-0005` was never written, and skipped numbers are not reusable).
+- New decisions go in `decisions/`, numbered sequentially from the current highest (`AIDR-0007` is the latest as of 2026-12-27; `AIDR-0005` was never written, and skipped numbers are not reusable).
 
 ## Build / verify
 
@@ -52,7 +52,7 @@ CI runs the same two steps on Node 20 for every PR and push to `main`.
 ## Current state (as of 2026-12-27)
 
 - Project status: Inactive (repostatus.org). Keep the README badge, the INTENT `Project status:` line and the site copy in agreement.
-- The tracked governance inventory contains five records: AIDR-0001 through AIDR-0004 arbitrated, and AIDR-0006 open. AIDR-0006 (provisional Aggregated Intelligence claims, questions A and B) carries recovered positions and an objection round but no arbitration; only the named human may write it. Its working state is in the gitignored `working-session/TURNFILE.yaml` at `awaiting-human-decisions`. CONTRIBUTING.md retains a separate procedural question about mechanical metadata edits.
-- Spec remains v0.1.0 (ratified). Latest published repo release is v0.3.0 (2026-09-22). The 0.2.1 candidate was never published and is superseded by it.
+- The tracked governance inventory contains six records: AIDR-0001 through AIDR-0004 and AIDR-0007 arbitrated, and AIDR-0006 open. AIDR-0006 (provisional Aggregated Intelligence claims, questions A and B) carries recovered positions and an objection round but no arbitration; only the named human may write it. Its working state is in the gitignored `working-session/TURNFILE.yaml` at `awaiting-human-decisions`. CONTRIBUTING.md states when an agent may make mechanical metadata edits (settled 2026-12-27).
+- Spec is v0.2.0 (ratified 2026-12-27 by AIDR-0007), not yet in a published release. INTENT.md lists what must be settled before v1.0.0. Latest published repo release is v0.3.0 (2026-09-22). The 0.2.1 candidate was never published and is superseded by it.
 - Delivery surfaces 2 to 5 (MCP server, GitHub Action, SDK, CI gate) are closed out as not built. Reasons, evidence and restart conditions are in INTENT.md. For candidate validation and publication prerequisites, read audits/release-readiness-2026-09-05.md.
-- Health: make check passes 70/70 top-level checks, including 25/25 assembler checks, as of 2026-12-27.
+- Health: make check passes 71/71 top-level checks, including 25/25 assembler checks, as of 2026-12-27.

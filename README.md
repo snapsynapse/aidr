@@ -82,7 +82,7 @@ node tools/aidr-lint.mjs --strict 'RECORD_PATH'
 
 A one-position open record can pass with no named claims. That is a useful first result: the question and one real position survive outside the chat, and authority stays with the human. An empty scaffold fails, and strict mode also fails leftover template placeholder text.
 
-Arbitration is a separate step that only the named human performs: they write it, or dictate it for attributed transcription, then set `decided` and `status: arbitrated`. Agents must not author arbitration, invent dissent, or resolve objections on the human's behalf.
+Arbitration is a separate step that only the named human performs: they write it, or dictate it to an agent that names itself as transcriber and gets their approval for any paraphrase, then set `decided` and `status: arbitrated`. Agents must not author arbitration, invent dissent, or resolve objections on the human's behalf.
 
 ## Who this is for
 
@@ -121,6 +121,7 @@ Multi-model tools (councils, juries, AI code review) show where models disagree,
 | [examples/AIDR-0001-spin-out-aidr-from-turnfile.md](examples/AIDR-0001-spin-out-aidr-from-turnfile.md) | Real record: the decision to create this project, arbitrated 2026-07-02 (accepted as drafted) |
 | [examples/AIDR-9001-weekly-backups.md](examples/AIDR-9001-weekly-backups.md) | Made-up specimen: a superseded record and [the record that replaced it](examples/AIDR-9002-daily-backups.md) |
 | [decisions/AIDR-0002-ratify-spec-v0.1.0.md](decisions/AIDR-0002-ratify-spec-v0.1.0.md) | Real multi-model record: ratifying this spec, with positions from Anthropic, OpenAI, and Google, arbitrated 2026-07-02. Claude and Codex wrote independently; Gemini disclosed reading Claude's position first |
+| [decisions/AIDR-0007-spec-v1-0-0-clarifications.md](decisions/AIDR-0007-spec-v1-0-0-clarifications.md) | Real record with dissent: the v0.2.0 spec edits, where the arbiter took the second model's wording over the first's |
 | [RECIPES.md](RECIPES.md) | How to produce records mechanically: the runner-agnostic position sweep and worked Ringer example |
 | [WHY.md](WHY.md) | Why AIDR refuses model-synthesized verdicts |
 | [PRIOR_ART.md](PRIOR_ART.md) | Survey of adjacent work and the gap AIDR fills |

@@ -4,11 +4,11 @@ description: Work with AI Decision Records (AIDR) in any repo with a decisions/ 
 ---
 # AIDR skill
 
-AIDR (https://aidr.work/) is a one-file markdown format for consequential decisions made with AI agents: the question, each agent's independent position, objections, and human arbitration. This skill teaches the mechanics. `SPEC.md` v0.1.0 is normative; when in doubt read it.
+AIDR (https://aidr.work/) is a one-file markdown format for consequential decisions made with AI agents: the question, each agent's independent position, objections, and human arbitration. This skill teaches the mechanics. `SPEC.md` v0.2.0 is normative; when in doubt read it.
 
 ## Hard rules (violating any is a failed task)
 
-1. Arbitration is human. You MUST NOT author or edit an Arbitration section, or fill the `decided` frontmatter field or `decided_by` metadata. You MAY transcribe text the human arbiter explicitly dictates, and must say so in the record prose.
+1. Arbitration is human. You MUST NOT author or edit an Arbitration section, or fill the `decided` frontmatter field or `decided_by` metadata. You MAY transcribe text the human arbiter explicitly dictates, including those fields. The section must name you as transcriber and identify any paraphrased passages. Show the arbiter every paraphrase and get approval before recording it.
 2. Dissent is never deleted. Never remove or rewrite a recorded position or objection. Records are superseded by new records, not edited.
 3. One decision, one file. No session state, task tracking, or transcripts in the record.
 4. A position claiming independence must be written before reading other positions. If you have read them, say so in the position prose.
@@ -89,4 +89,4 @@ Brief file: optional frontmatter (`arbiter`, `tags`) then `## Context` and `## Q
 
 ### Request arbitration
 
-When positions and objections are complete, summarize for the human arbiter: the question, each position's stance and summary, open objections, and a clickable link to the file. Then STOP. The human edits the Arbitration section, fills `decided`, and flips `status: arbitrated` themselves (or dictates text for you to transcribe, noted as such).
+When positions and objections are complete, summarize for the human arbiter: the question, each position's stance and summary, open objections, and a clickable link to the file. Then STOP. The human edits the Arbitration section, fills `decided`, and flips `status: arbitrated` themselves (or dictates text for you to transcribe under hard rule 1).

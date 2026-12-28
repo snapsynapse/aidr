@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- SPEC.md v0.2.0, ratified in [AIDR-0007](decisions/AIDR-0007-spec-v1-0-0-clarifications.md). An agent may transcribe the arbiter's dictation if the section names the transcriber and identifies paraphrased passages, which the arbiter must approve first. `decided_by` may be a shorter form of the arbiter's name. The arbiter's replies to objections belong in the Arbitration prose. Section 7 now says only the structure behind a claim is verifiable from the file alone. Records written against v0.1.0 stay valid under it
+- INTENT.md lists what must be settled before v1.0.0, and CONFORMANCE.md says what `independent-positions` does not check
 - Project status is now Inactive ([repostatus.org](https://www.repostatus.org/#inactive)) as of 2026-12-27, previously WIP: usable as published and pre-1.0, no longer being actively developed, with support and maintenance as time allows. README, INTENT.md, SECURITY.md, SUPPORT.md, the landing page and `llms.txt`/`llms-full.txt` say so
 - Turnfile relationship reconciled to Turnfile's retirement on 2026-11-30: README, RECIPES.md, INTENT.md, the landing page and `llms.txt`/`llms-full.txt` now describe Turnfile as an archived reference (v1.0.0 specification, v1.0.1 final release, readable and forkable) instead of a maintained graduation target. Links to https://turnfile.work/ are kept. AIDR's scope and SPEC.md are unchanged
 - INTENT.md closes out delivery surfaces 2 to 5 (MCP server, GitHub Action, second-opinion SDK, CI governance gate) as not built, each with its reason and what would restart it. PRIOR_ART.md, PROJECT_CONTEXT.md, CLAUDE.md and `audits/delivery-surface-design.md` match
@@ -14,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Security
 
-These fixes tighten the reference tools to the existing SPEC.md v0.1.0; the format is unchanged. A record that passed before can fail now if it broke a rule the linter did not check.
+These fixes tighten the reference tools to the rules already in SPEC.md v0.1.0; they do not change the format. A record that passed before can fail now if it broke a rule the linter did not check.
 
 - `aidr-lint` no longer succeeds when it checked nothing. An empty directory, a misnamed record or a missing path fails, and records in a subfolder are reported as not checked
 - `aidr-lint` no longer loses dissent. A heading inside a code block used to end the section, dropping every later position while the record still passed. Repeated fields, sections or metadata, sections out of order, Position headings outside Positions and headings with unclear structure now fail. Positions inside an HTML comment no longer count
@@ -26,6 +28,7 @@ These fixes tighten the reference tools to the existing SPEC.md v0.1.0; the form
 
 ### Added
 
+- CONTRIBUTING.md settles its open question: an agent may make purely mechanical metadata fixes to an open record, named in the commit message, and never to a decided one
 - `examples/AIDR-9001` and `AIDR-9002`: made-up specimens showing a superseded record and its replacement, with `examples/README.md` saying which examples are real
 
 ### Fixed
