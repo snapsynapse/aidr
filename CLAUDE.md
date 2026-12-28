@@ -18,7 +18,7 @@ AIDR (AI Decision Records) is a single-file markdown format for recording conseq
 - `SPEC.md` — normative format specification (ratified v0.1.0).
 - `templates/AIDR-0000-template.md` — copy-and-fill template for new records.
 - `decisions/` — real, tracked AIDR records for this repo's own decisions (AIDR-0002 onward). `decisions/README.md` explains the numbering, why AIDR-0001 sits in `examples/`, and that record IDs are repository-scoped.
-- `examples/` — worked examples not treated as this repo's own governance records (AIDR-0001).
+- `examples/` — worked examples not treated as this repo's own governance records: AIDR-0001 (real) and AIDR-9001/9002 (made-up specimens showing supersession).
 - `tools/aidr-lint.mjs`, `tools/aidr-assemble.mjs` — reference linter and position-file assembler, both zero-dependency; shared parser core in `tools/lib/aidr-core.mjs`.
 - `tests/` — conformance suite (`tests/run.mjs`, `tests/assemble.test.mjs`, `tests/fixtures/`) pinning the linter to `SPEC.md`.
 - `skills/aidr/` - canonical home for the agent-agnostic AIDR Skill (SKILL.md, MANIFEST.yaml, CHANGELOG.md); teaches an agent to open a record, position, object, assemble, lint, and request arbitration. It never authors arbitration itself.
@@ -55,4 +55,4 @@ CI runs the same two steps on Node 20 for every PR and push to `main`.
 - The tracked governance inventory contains five records: AIDR-0001 through AIDR-0004 arbitrated, and AIDR-0006 open. AIDR-0006 (provisional Aggregated Intelligence claims, questions A and B) carries recovered positions and an objection round but no arbitration; only the named human may write it. Its working state is in the gitignored `working-session/TURNFILE.yaml` at `awaiting-human-decisions`. CONTRIBUTING.md retains a separate procedural question about mechanical metadata edits.
 - Spec remains v0.1.0 (ratified). Latest published repo release is v0.3.0 (2026-09-22). The 0.2.1 candidate was never published and is superseded by it.
 - Delivery surfaces 2 to 5 (MCP server, GitHub Action, SDK, CI gate) are closed out as not built. Reasons, evidence and restart conditions are in INTENT.md. For candidate validation and publication prerequisites, read audits/release-readiness-2026-09-05.md.
-- Health: make check passes 68/68 top-level checks, including 25/25 assembler checks, as of 2026-12-27.
+- Health: make check passes 70/70 top-level checks, including 25/25 assembler checks, as of 2026-12-27.

@@ -80,6 +80,8 @@ const valid = [
   [join(validDir, 'AIDR-0138-dissent-unaddressed.md'), ['independent-positions', 'human-arbitrated']],
   [join(validDir, 'AIDR-0139-short-arbiter-name.md'), ['independent-positions', 'dissent-preserved', 'human-arbitrated']],
   [join(repo, 'examples', 'AIDR-0001-spin-out-aidr-from-turnfile.md'), ['human-arbitrated']],
+  [join(repo, 'examples', 'AIDR-9001-weekly-backups.md'), ['independent-positions', 'dissent-preserved']],
+  [join(repo, 'examples', 'AIDR-9002-daily-backups.md'), ['independent-positions', 'human-arbitrated']],
   [join(repo, 'templates', 'AIDR-0000-template.md'), ['independent-positions', 'dissent-preserved', 'human-arbitrated']],
   [join(repo, 'decisions', 'AIDR-0002-ratify-spec-v0.1.0.md'), ['independent-positions', 'human-arbitrated']],
   [join(repo, 'decisions', 'AIDR-0003-ship-a-split-decision-recipe-for-ringer.md'), ['independent-positions', 'human-arbitrated']],
@@ -138,7 +140,7 @@ const strictChecks = [
     const { code } = lint(join(repo, 'decisions'), '--strict');
     return code === 0;
   }],
-  ['the example record passes under --strict', () => {
+  ['the example records pass under --strict', () => {
     const { code } = lint(join(repo, 'examples'), '--strict');
     return code === 0;
   }],

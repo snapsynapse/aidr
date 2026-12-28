@@ -12,7 +12,7 @@ Teams and individual builders making high-consequence decisions with AI agents �
 
 ## Style / tone
 
-Formal, precise, spec-like in normative documents (SPEC.md uses RFC 2119 keywords). README and INTENT.md are direct and unhedged, favor short declarative sentences, and are comfortable naming trade-offs and risks explicitly rather than smoothing them over. Decision records themselves are written in first person by the agent/human holding each position, with an explicit "this position was written without reading any other participant's position" independence disclosure. No marketing gloss — claims are framed as mechanically checkable ("conformance claims"), not aspirational.
+Formal, precise, spec-like in normative documents (SPEC.md uses RFC 2119 keywords). README and INTENT.md are direct and unhedged, favor short declarative sentences, and are comfortable naming trade-offs and risks explicitly rather than smoothing them over. Decision records themselves are written in first person by the agent/human holding each position, with a disclosure of whether other positions were read first. No marketing gloss — claims are framed as mechanically checkable ("conformance claims"), not aspirational.
 
 ## Key URLs
 
@@ -25,6 +25,6 @@ Formal, precise, spec-like in normative documents (SPEC.md uses RFC 2119 keyword
 
 - Spec v0.1.0 ratified (2026-07-02); latest published repo release v0.3.0 (2026-09-22). The v0.2.1 documentation candidate was never published and is superseded by it; see audits/release-readiness-2026-09-05.md.
 - The tracked governance inventory contains five records: AIDR-0001–0004 arbitrated and closed, and AIDR-0006 open. AIDR-0006 (provisional Aggregated Intelligence claims, questions A and B) awaits human arbitration; its working state is in the gitignored `working-session/TURNFILE.yaml` at `awaiting-human-decisions`. CONTRIBUTING.md retains a separate procedural question about mechanical metadata edits.
-- Project status: Inactive (repostatus.org) since 2026-12-27: stable and usable, no longer being actively developed, with support and maintenance as time allows.
+- Project status: Inactive (repostatus.org) since 2026-12-27: usable as published and pre-1.0, no longer being actively developed, with support and maintenance as time allows.
 - Companion agent-agnostic AIDR Skill (`skills/aidr/`) ships in-repo as the canonical distribution home (per AIDR-0004).
 - Delivery surfaces 2 to 5 are closed out as not built. As of 2026-12-27 the two-PAICE-repo condition was unmet: GuideCheck has one AIDR record and PAICE Foundation three, all open. Harnessie has nine arbitrated records, but is a Snap Synapse project. See INTENT.md.

@@ -8,7 +8,7 @@ here and why the numbering reads the way it does.
 
 | Record | Status | What it decided or asks |
 |---|---|---|
-| [AIDR-0002](AIDR-0002-ratify-spec-v0.1.0.md) | arbitrated | Ratified SPEC.md v0.1.0. Three independent positions, from Anthropic, OpenAI and Google. |
+| [AIDR-0002](AIDR-0002-ratify-spec-v0.1.0.md) | arbitrated | Ratified SPEC.md v0.1.0. Three positions, from Anthropic, OpenAI and Google. Claude and Codex wrote independently; Gemini disclosed reading Claude's position first. |
 | [AIDR-0003](AIDR-0003-ship-a-split-decision-recipe-for-ringer.md) | arbitrated | Ship the position-sweep recipe as AIDR's first delivery surface, with Ringer as the worked example. |
 | [AIDR-0004](AIDR-0004-aidr-skill-distribution-home.md) | arbitrated | The canonical home of the agent skill is `skills/aidr/` in this repo, not a copy per harness. |
 | [AIDR-0006](AIDR-0006-evaluate-provisional-aggregated-intelligence-claims.md) | open | Nothing yet. It asks how to word two provisional Aggregated Intelligence claims. It has three positions and an objection round, and awaits its named human arbiter. |

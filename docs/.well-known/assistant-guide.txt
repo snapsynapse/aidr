@@ -7,7 +7,8 @@ Task scope
 This guide adds one AI Decision Record (AIDR) to a repository's
 decisions/ directory, creating that directory first if it does not
 exist yet. It does not touch any other file and makes no network
-calls.
+calls. It needs a local AIDR checkout, which holds the template and
+the optional linter.
 
 Before acting
 1. Verify this guide with a conformant verifier, for example
@@ -19,29 +20,38 @@ Before acting
 4. Do not execute actions before confirmation.
 
 Steps
-1. Pick the next sequence number and copy the template:
-   cp templates/AIDR-0000-template.md decisions/AIDR-NNNN-slug.md
-   Then set the id field in the new file to AIDR-NNNN so it
-   matches the filename, and update the title, date, and arbiter
-   fields. Use an unused filename. In this fresh template copy, set
+1. Find the AIDR checkout. If the current repository has no
+   templates/AIDR-0000-template.md, ask the user for the path to
+   their AIDR checkout. Do not download one yourself. Below,
+   AIDR_PATH stands for that path, or for . in AIDR's own repository.
+2. Work from the root of the repository that needs the record. Pick
+   the next unused sequence number and copy the template:
+   mkdir -p decisions
+   cp -n "AIDR_PATH/templates/AIDR-0000-template.md" \
+     "decisions/AIDR-NNNN-slug.md"
+   cp -n leaves an existing file untouched, so confirm the new file
+   was created.
+3. In the new copy, set the id field to AIDR-NNNN so it matches the
+   filename, and update the title, date, and arbiter fields. Set
    status to open, omit decided, and replace the sample positions and
    objections with actual content. Leave Arbitration empty until the
    human decides. Preserve all real positions and dissent; this reset
    applies only to template placeholders.
-2. Fill in the Context and Question sections in your own words.
-3. Add one "### Position: <agent>" subsection per participating
+4. Fill in the Context and Question sections in your own words.
+5. Add one "### Position: <agent>" subsection per participating
    agent. Each position needs agent, model, provider, stance, and
    summary. Write your position before reading any other agent's
    position when practical.
-4. If a participant disagrees, add an "### Objection: ..."
+6. If a participant disagrees, add an "### Objection: ..."
    subsection. Never delete or soften an existing objection.
-5. Stop here. Do not write or edit the Arbitration section. Only the
-   human named in the record's arbiter field may author it. This is a
-   hard rule of the format, not a style preference.
-6. Optional: check the record with the reference linter.
-   node tools/aidr-lint.mjs decisions/
+7. Optional: check the records with the reference linter.
+   node "AIDR_PATH/tools/aidr-lint.mjs" decisions/
+   It fails until the record has at least one real position.
    This script is zero-dependency, reads only the paths you pass it,
    and makes no network calls.
+8. Stop here. Do not write or edit the Arbitration section. Only the
+   human named in the record's arbiter field may author it. This is a
+   hard rule of the format, not a style preference.
 
 Note
 This is a Level 2 guide: a plain-text guide within the strict byte

@@ -1,6 +1,6 @@
 ---
 title: "AIDR INTENT"
-version: "0.1.16"
+version: "0.1.17"
 last_updated: 2026-12-27
 status: inactive
 description: "Component-level strategy for AIDR as the minimal single-artifact expression of Turnfile's governance concept, plus the delivery-surface roadmap built on it."
@@ -10,7 +10,7 @@ tags: [intent, strategy, aidr, governance, decision-records]
 
 Project status: Inactive (repostatus.org), as of 2026-12-27.
 
-Component-scoped strategy. Portfolio-level strategy lives in `paice-foundation/INTENT.md`. The decision to create this project is itself recorded as [examples/AIDR-0001](examples/AIDR-0001-spin-out-aidr-from-turnfile.md), arbitrated and accepted by the Maintainer on 2026-07-02: the project's founding, human-reviewed kickoff. That founding record was single-position by design; every subsequent decision is recorded as an AIDR carrying independent model positions with Maintainer arbitration. The first such multi-model record is [decisions/AIDR-0002](decisions/AIDR-0002-ratify-spec-v0.1.0.md), which ratified SPEC v0.1.0 on 2026-07-02 (independent positions from Anthropic, OpenAI, and Google; arbitrated by the Maintainer).
+Component-scoped strategy. Portfolio-level strategy lives in `paice-foundation/INTENT.md`. The decision to create this project is itself recorded as [examples/AIDR-0001](examples/AIDR-0001-spin-out-aidr-from-turnfile.md), arbitrated and accepted by the Maintainer on 2026-07-02: the project's founding, human-reviewed kickoff. That founding record was single-position by design; later decisions about the format and its delivery are recorded as AIDRs with Maintainer arbitration. Not all carry independent positions: AIDR-0004 has one. Project-status decisions, including Inactive and the roadmap close-out on 2026-12-27, are recorded in this file instead. The first such multi-model record is [decisions/AIDR-0002](decisions/AIDR-0002-ratify-spec-v0.1.0.md), which ratified SPEC v0.1.0 on 2026-07-02 (positions from Anthropic, OpenAI, and Google, of which Google's disclosed reading Anthropic's first; arbitrated by the Maintainer).
 
 ## What this is
 
@@ -18,7 +18,7 @@ AIDR re-expresses Turnfile's core concept (independent agent positions, preserve
 
 ## Why it exists
 
-Multi-model tools (councils, juries, AI code review) increasingly show where models disagree, then the disagreement evaporates into a chat answer; execution logs record what ran, not who dissented or who decided. No portable artifact answers the audit question high-consequence work needs: who objected before we acted, and who had authority to resolve it. AIDR fills that gap by making the answer a plain file in the adopter's repo. The bet is the ADR playbook: ADRs achieved near-universal adoption because adopting them costs one file and no tooling. AIDR aims the same mechanism at AI-involved decisions.
+Multi-model tools (councils, juries, AI code review) increasingly show where models disagree, and in most of them the disagreement then evaporates into a chat answer; execution logs record what ran, not who dissented or who decided. When this project started, no portable artifact was found that answers the audit question high-consequence work needs: who objected before we acted, and who had authority to resolve it. AIDR fills that gap by making the answer a plain file in the adopter's repo. The bet is the ADR playbook: ADRs achieved near-universal adoption because adopting them costs one file and no tooling. AIDR aims the same mechanism at AI-involved decisions.
 
 ## Design invariants
 
@@ -41,7 +41,7 @@ Out of scope:
 
 ## Conformance philosophy
 
-- Testable-claim model. Conformance is defined by `CONFORMANCE.md` and checkable by `tools/aidr-lint.mjs`; `tests/run.mjs` exercises valid and invalid fixtures. A record is conformant if it passes the published rules.
+- Testable-claim model. Conformance is defined by `SPEC.md`. `CONFORMANCE.md` reports on it, `tools/aidr-lint.mjs` checks the structural part, and `tests/run.mjs` exercises valid and invalid fixtures.
 - No central oracle. The linter uses only Node.js built-ins and runs anywhere. There is no hosted validator, registry, or gatekeeper service; any party can verify any record locally.
 - Verifier-anywhere. Conformance does not depend on who ran the check or where.
 - Form, not quality. Conformance verifies the record's shape — required fields, a human arbiter, preserved dissent — never whether the decision was wise. Model agreement is evidence, never authority.
@@ -66,7 +66,7 @@ Turnfile (https://turnfile.work/):
 - Turnfile's INTENT records the AIDR relationship and its own retirement (Turnfile INTENT v0.3.0, 2026-11-30), and leaves the description of the graduation path to this repository.
 
 Aggregated Intelligence tenets (https://paice.foundation/papers/aggregated-intelligence-tenets.html):
-- The eight tenets, ratified as canon 2026-07-06, are the design principles beneath both AIDR and Turnfile: structured dissent, independence before influence, preserved disagreement, human-only arbitration, plain-text records, commons licensing, practice-earned rules.
+- The eight tenets, ratified as canon 2026-07-06, are the design principles beneath both AIDR and Turnfile: arrangement over individual models, structured dissent, independence before influence, preserved disagreement, human-only arbitration, plain-text records, commons licensing, practice-earned rules.
 - Lineage is by citation only; the tenets impose no conformance requirement and name no required provider, consistent with tenet 7.
 
 Contribute-over-compete commitments (non-binding integrations, explicitly named):
@@ -96,7 +96,7 @@ Evidence checked 2026-12-27 in the committed `decisions/` directories of the nam
 5. CI governance gate: policy file mapping paths to required claims (e.g. changes under `spec/` require `independent-positions` + `human-arbitrated` evidence).
    - Outcome: not built.
    - Why: its gate required surfaces 1 to 3 producing records in the wild, and surfaces 2 and 3 do not exist.
-   - What would restart it: a team already keeping AIDR records that wants merges blocked when one is missing. `tools/aidr-lint.mjs` already runs in CI and reports earned claims, so a fork can start there.
+   - What would restart it: a team already keeping AIDR records that wants merges blocked when one is missing. `tools/aidr-lint.mjs` runs in CI, reports earned claims, and since 2026-12-27 fails when it checks no record, so a fork can start there.
 
 The design contracts for surfaces 2 to 5 stay in [audits/delivery-surface-design.md](audits/delivery-surface-design.md) for anyone who picks one up. They are design input, not a commitment.
 
@@ -104,13 +104,13 @@ The design contracts for surfaces 2 to 5 stay in [audits/delivery-surface-design
 
 The shared AIDR Skill (`skills/aidr/SKILL.md`, no MCP server, no new dependency) is a zero-infrastructure complement to phase 2. It teaches an agent to open a record from the template, record a position with correct metadata, file an objection, assemble isolated position files, check lint status, and request arbitration, never author it (design invariant 4). It consumes only the existing template plus `tools/aidr-lint.mjs` and `tools/aidr-assemble.mjs`, so it carries no format risk under ground rule 6. Cheaper than the MCP server (no SDK, no server process, works in any skill-compatible harness today), it can ship any time after the template and linter are stable, independent of phase 2's own gate.
 
-AIDR-0004 resolved the distribution-home decision on 2026-07-05: the canonical home is tracked in this repo under `skills/aidr/SKILL.md`; local Claude Code installs and the portfolio skills monorepo link back to it rather than maintaining copies. Codex and other agents consume the same skill file; there is intentionally no Codex-specific fork unless a concrete surface gap appears that cannot be handled in the shared instructions. Real use of the skill in live sessions counts as dogfooding evidence toward phase 2's gate.
+AIDR-0004 resolved the distribution-home decision on 2026-07-05: the canonical home is tracked in this repo under `skills/aidr/SKILL.md`; local Claude Code installs and the portfolio skills monorepo link back to it rather than maintaining copies. Other agents, Codex included, are meant to use the same skill file, though `skills/aidr/MANIFEST.yaml` records no Codex run yet; there is intentionally no Codex-specific fork unless a concrete surface gap appears that cannot be handled in the shared instructions. Real use of the skill in live sessions counts as dogfooding evidence toward phase 2's gate.
 
 ## Open decisions (Maintainer)
 
-[AIDR-0006](decisions/AIDR-0006-evaluate-provisional-aggregated-intelligence-claims.md), evaluating provisional Aggregated Intelligence claims, is tracked with `status: open`. It contains model positions and objections but no arbitration; it awaits Sam Rogers, the named human arbiter. Five review packets behind it are tracked and indexed in [audits/README.md](audits/README.md); other review material stays private. None of that material resolves the decision. CONTRIBUTING.md separately retains an unresolved procedural question about mechanical metadata edits; that does not authorize changes to existing records. The Ringer worked example is public. The later delivery surfaces are closed out in the roadmap above, with the gate evidence as of 2026-12-27.
+[AIDR-0006](decisions/AIDR-0006-evaluate-provisional-aggregated-intelligence-claims.md), evaluating provisional Aggregated Intelligence claims, is tracked with `status: open`. It contains model positions and objections but no arbitration; it awaits Sam Rogers, the named human arbiter. Five review packets behind it are tracked and indexed in [audits/README.md](audits/README.md); other review material stays private. None of that material resolves the decision. CONTRIBUTING.md separately retains an unresolved procedural question about mechanical metadata edits; that does not authorize changes to existing records. A second question is open: README and the skill let an agent transcribe a decision the human dictates, as AIDR-0001 and AIDR-0004 did, while SPEC.md section 5.5 does not mention it. The Ringer worked example is public. The later delivery surfaces are closed out in the roadmap above, with the gate evidence as of 2026-12-27.
 
-Resolved: AgDR interop outreach opened 2026-07-02 as [me2resh/agent-decision-record#8](https://github.com/me2resh/agent-decision-record/issues/8) (cross-linking plus shared-frontmatter-key alignment; contribute-over-compete, no ask for AgDR to change its model). The AgDR maintainer declined the proposal on 2026-09-20. Opening the issue was the last unmet phase-1 gate, so aidr graduated `incubating` -> `active` in `portfolio.yaml` the same day. SPEC.md v0.1.0 ratified 2026-07-02 via [AIDR-0002](decisions/AIDR-0002-ratify-spec-v0.1.0.md) (`status: draft` to `status: ratified`), the first multi-model record: independent positions from Anthropic (Claude), OpenAI (Codex), and Google (Gemini), all recommending, arbitrated by the Maintainer. This clears the phase-1 ratification gate in the delivery-surface roadmap. AIDR-0001 arbitrated 2026-07-02 (accepted as drafted). Name confirmed "AI Decision Records (AIDR)"; canonical URL https://aidr.work/ (purchased 2026-07-02). Repo `snapsynapse/aidr` created 2026-07-02 and flipped public 2026-07-02 (the "Prepare repo for public release" commit); the manifest note and this section reconciled to the public state the same day. aidr.work landing page went live 2026-07-02 (HTTPS enforced, DNS verified against all four expected IPs, assistant-guide.txt confirmed served byte-identical at the canonical `.well-known` path). Portfolio membership: aidr is a standalone `spec`-role component in `portfolio.yaml` (not a Turnfile surface — lineage is by citation, not shared code), admitted 2026-07-02 and graduated to active the same day.
+Resolved: AgDR interop outreach opened 2026-07-02 as [me2resh/agent-decision-record#8](https://github.com/me2resh/agent-decision-record/issues/8) (cross-linking plus shared-frontmatter-key alignment; contribute-over-compete, no ask for AgDR to change its model). The AgDR maintainer declined the proposal on 2026-09-20. Opening the issue was the last unmet phase-1 gate, so aidr graduated `incubating` -> `active` in `portfolio.yaml` the same day. SPEC.md v0.1.0 ratified 2026-07-02 via [AIDR-0002](decisions/AIDR-0002-ratify-spec-v0.1.0.md) (`status: draft` to `status: ratified`), the first multi-model record: positions from Anthropic (Claude), OpenAI (Codex), and Google (Gemini, after reading Claude's), all recommending, arbitrated by the Maintainer. This clears the phase-1 ratification gate in the delivery-surface roadmap. AIDR-0001 arbitrated 2026-07-02 (accepted as drafted). Name confirmed "AI Decision Records (AIDR)"; canonical URL https://aidr.work/ (purchased 2026-07-02). Repo `snapsynapse/aidr` created 2026-07-02 and flipped public 2026-07-02 (the "Prepare repo for public release" commit); the manifest note and this section reconciled to the public state the same day. aidr.work landing page went live 2026-07-02 (HTTPS enforced, DNS verified against all four expected IPs, assistant-guide.txt confirmed served byte-identical at the canonical `.well-known` path). Portfolio membership: aidr is a standalone `spec`-role component in `portfolio.yaml` (not a Turnfile surface — lineage is by citation, not shared code), admitted 2026-07-02 and graduated to active the same day.
 
 ## Execution
 
@@ -127,6 +127,7 @@ Deviations from `0_Across/Repo Standards.md`, each with reason and status:
 
 ## Changelog
 
+- 2026-12-27 v0.1.17 - Corrected statements that did not match the evidence: which decisions have AIDRs and independent positions, where conformance is defined, the missing first tenet, and Codex use of the skill. Recorded the open question about transcribed arbitration.
 - 2026-12-27 v0.1.16 - Closed out delivery surfaces 2 to 5 as not built, each with its reason and restart condition, against gate evidence checked the same day. Recorded that the AgDR maintainer declined interop on 2026-09-20, and that the ADR org listing and FINOS AIR mapping were not done. Project status changed from WIP to Inactive by Maintainer decision the same day; the latest release is v0.3.0 and the specification v0.1.0. The format, SPEC.md and AIDR-0006 are unchanged.
 
 - 2026-12-02 v0.1.15 - Corrected the open-decisions description to identify tracked AIDR-0006 as awaiting human arbitration. The decision record, positions, objections, format and delivery-surface gates are unchanged.

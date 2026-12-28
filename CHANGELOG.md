@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Project status is now Inactive ([repostatus.org](https://www.repostatus.org/#inactive)) as of 2026-12-27, previously WIP: stable and usable, no longer being actively developed, with support and maintenance as time allows. README, INTENT.md, SECURITY.md, SUPPORT.md, the landing page and `llms.txt`/`llms-full.txt` say so
+- Project status is now Inactive ([repostatus.org](https://www.repostatus.org/#inactive)) as of 2026-12-27, previously WIP: usable as published and pre-1.0, no longer being actively developed, with support and maintenance as time allows. README, INTENT.md, SECURITY.md, SUPPORT.md, the landing page and `llms.txt`/`llms-full.txt` say so
 - Turnfile relationship reconciled to Turnfile's retirement on 2026-11-30: README, RECIPES.md, INTENT.md, the landing page and `llms.txt`/`llms-full.txt` now describe Turnfile as an archived reference (v1.0.0 specification, v1.0.1 final release, readable and forkable) instead of a maintained graduation target. Links to https://turnfile.work/ are kept. AIDR's scope and SPEC.md are unchanged
 - INTENT.md closes out delivery surfaces 2 to 5 (MCP server, GitHub Action, second-opinion SDK, CI governance gate) as not built, each with its reason and what would restart it. PRIOR_ART.md, PROJECT_CONTEXT.md, CLAUDE.md and `audits/delivery-surface-design.md` match
 - AgDR interop recorded as declined by the AgDR maintainer on 2026-09-20 in INTENT.md, PRIOR_ART.md, PROJECT_CONTEXT.md and `llms-full.txt`. The ADR org listing and FINOS AIR mapping are recorded as not done
@@ -24,8 +24,15 @@ These fixes tighten the reference tools to the existing SPEC.md v0.1.0; the form
 - Control codes in a record or path are escaped before they reach the terminal
 - The RECIPES.md gate matched `independent-positions` in a filename. It now matches only the earned claims
 
+### Added
+
+- `examples/AIDR-9001` and `AIDR-9002`: made-up specimens showing a superseded record and its replacement, with `examples/README.md` saying which examples are real
+
 ### Fixed
 
+- Claims that did not match the evidence: README, CONFORMANCE.md and the site now say the structure of a claim is checkable from the file alone, not who wrote it or when; AIDR-0002 is described as having two independent positions plus one that disclosed reading another; INTENT.md points to SPEC.md for conformance, lists the first tenet, and no longer says every decision has independent positions
+- PRIOR_ART.md updated on 2026-12-27. Caucus, Tokonomix Council MCP, AI Counsel and DCP-07 added, and the entries for Council AI and llmcouncil.ai updated. The conclusion is narrower: no other single-file markdown format was found that requires both preserved dissent and a human decision
+- `assistant-guide.txt` failed outside an AIDR checkout and in a repository without `decisions/`. It now creates the directory, asks for the checkout path, and does not overwrite an existing record
 - Records with Windows line endings or a byte-order mark are accepted. Invalid UTF-8 is rejected
 - A missing path or mistyped option prints one line instead of a stack trace. Usage errors from `aidr-lint` exit 2
 - INTENT.md now identifies tracked AIDR-0006 as open and awaiting its named human arbiter, correcting the claim that no tracked governance record awaited arbitration. The decision record and its positions and objections are unchanged.

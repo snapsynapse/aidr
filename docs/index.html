@@ -473,7 +473,7 @@
       <span class="sep">&middot;</span>
       <a href="https://creativecommons.org/licenses/by/4.0/" rel="license" target="_blank">CC&nbsp;BY&nbsp;4.0</a>
     </p>
-    <p class="hook">Multi-model tools increasingly show you where models disagree, then the disagreement evaporates into a chat answer. Execution logs tell you what ran. Neither answers the audit question that matters for high-consequence work: who objected before we acted, and who decided. AIDR makes that answer a plain file in your repo.</p>
+    <p class="hook">Multi-model tools increasingly show you where models disagree, and in most of them the disagreement then evaporates into a chat answer. Execution logs tell you what ran. Neither answers the audit question that matters for high-consequence work: who objected before we acted, and who decided. AIDR makes that answer a plain file in your repo.</p>
 
     <div class="aidr-snippet" role="img" tabindex="0" aria-label="Example AIDR record showing frontmatter with id, status, and arbiter fields, and two independent positions: Claude from Anthropic recommending, Codex from OpenAI opposing"><span class="tk-cm"># AIDR-0007-migrate-auth.md</span>
 <span class="tk-arr">---</span>
@@ -496,12 +496,12 @@
 <section class="alt" id="how-it-works">
   <div class="container">
     <h2>Why a file, not a chat log?</h2>
-    <p>Multi-model tools increasingly show you where models disagree, then the disagreement evaporates into a chat answer. Execution logs tell you what ran, not who objected or who had authority to decide. AIDR makes that answer a plain file in your repo, checkable by anyone from the file alone.</p>
+    <p>Multi-model tools increasingly show you where models disagree, and in most of them the disagreement then evaporates into a chat answer. Execution logs tell you what ran, not who objected or who had authority to decide. AIDR makes that answer a plain file in your repo. Anyone can check its structure from the file alone.</p>
 
     <div class="pillars">
       <div class="pillar">
         <h3>Independent positions</h3>
-        <p>Each participant records a position before seeing the others, labeled by provider. A record claiming independent multi-model review needs at least two distinct providers.</p>
+        <p>Each participant records a position before seeing the others where practical, and says so when it did not, labeled by provider. A record claiming independent multi-model review needs at least two distinct providers.</p>
       </div>
       <div class="pillar">
         <h3>Dissent preserved</h3>
@@ -599,7 +599,7 @@ node tools/aidr-lint.mjs decisions/</pre>
 <section class="alt">
   <div class="container">
     <h2>Turnfile, now an archived reference</h2>
-    <p>AIDR re-expresses Turnfile's core concept, independent agent positions, preserved dissent, human arbitration, at the smallest possible unit of adoption: one markdown template. <a href="https://turnfile.work/" target="_blank" rel="noopener">Turnfile</a>, the full session protocol, was retired on 2026-11-30 and its repository archived. Its v1.0.0 specification and v1.0.1 final release remain readable and forkable as a reference for teams that outgrow single-decision records. AIDR itself has been <a href="https://www.repostatus.org/#inactive" target="_blank" rel="noopener">Inactive</a> since 2026-12-27: stable and usable, no longer being actively developed, with support and maintenance as time allows. Conceptual lineage is by citation, not shared code or shared history; this repo stays dependency-free and small.</p>
+    <p>AIDR re-expresses Turnfile's core concept, independent agent positions, preserved dissent, human arbitration, at the smallest possible unit of adoption: one markdown template. <a href="https://turnfile.work/" target="_blank" rel="noopener">Turnfile</a>, the full session protocol, was retired on 2026-11-30 and its repository archived. Its v1.0.0 specification and v1.0.1 final release remain readable and forkable as a reference for teams that outgrow single-decision records. AIDR itself has been <a href="https://www.repostatus.org/#inactive" target="_blank" rel="noopener">Inactive</a> since 2026-12-27: usable as published and pre-1.0, no longer being actively developed, with support and maintenance as time allows. Conceptual lineage is by citation, not shared code or shared history; this repo stays dependency-free and small.</p>
 
     <aside class="canonical-note" role="note">
       <strong>Canonical reference.</strong> This page is the canonical overview of AI Decision Records (AIDR).
