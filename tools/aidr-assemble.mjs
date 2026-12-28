@@ -28,7 +28,7 @@
 // --force replaces an open record with the same filename, never a decided one.
 //
 // The record date comes from --date when given, otherwise from the newest mtime among
-// the input files (deterministic from inputs; no ambient clock read).
+// the input files, as a local calendar day (no ambient clock read).
 
 import { lstatSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -187,7 +187,12 @@ for (const file of files) {
 }
 
 const inputs = [args.brief, ...files.map((f) => join(args.positions, f))];
-const date = args.date ?? new Date(Math.max(...inputs.map((p) => statSync(p).mtimeMs))).toISOString().slice(0, 10);
+const newest = new Date(Math.max(...inputs.map((p) => statSync(p).mtimeMs)));
+// The local calendar day: toISOString() would give the UTC day, a day off for part of
+// every day anywhere but UTC.
+const localDay = [newest.getFullYear(), newest.getMonth() + 1, newest.getDate()]
+  .map((n, i) => String(n).padStart(i ? 2 : 4, '0')).join('-');
+const date = args.date ?? localDay;
 
 let outIsDir = false;
 try { outIsDir = statSync(args.out).isDirectory(); } catch { /* handled below */ }

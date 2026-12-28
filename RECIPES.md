@@ -81,7 +81,7 @@ node tools/aidr-lint.mjs decisions/AIDR-0004-your-decision-title.md
 
 - Required flags: `--id`, `--title`, `--brief`, `--positions`, `--out`. Optional: `--date`, `--arbiter`, `--force`.
 - `--out` is an existing directory, not a filename; the tool derives `<id>-<slug>.md` from the lowercased title. It does not `mkdir`, refuses an ID another file in the directory already uses, and refuses to overwrite without `--force`. `--force` replaces an open record, never a decided one.
-- The record's `date` defaults to the newest input mtime as a UTC calendar date; pass `--date YYYY-MM-DD` to pin it.
+- The record's `date` defaults to the newest input mtime as a local calendar date; pass `--date YYYY-MM-DD` to pin it.
 - Exit codes: 0 success, 1 malformed input, 2 usage error.
 
 The assemble step enforces the format contract: all five metadata keys, heading label equal to `agent`, exactly one Position block per file, no duplicate `agent` labels, no level-1 or level-2 headings inside a block, no code block or HTML comment left open, and no objection filed in another participant's name. The finished record is linted before it is written. A participant file that dodged your runner's checks still gets rejected here rather than landing silently in the record. Expected lint output with two or more distinct providers:

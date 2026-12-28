@@ -23,7 +23,7 @@ Formal, precise, spec-like in normative documents (SPEC.md uses RFC 2119 keyword
 
 ## Current status
 
-- Spec v0.2.0 ratified (2026-12-27, AIDR-0007; v0.1.0 on 2026-07-02), not yet in a published release; latest published repo release v0.3.0 (2026-09-22). The v0.2.1 documentation candidate was never published and is superseded by it; see audits/release-readiness-2026-09-05.md.
+- Spec v0.2.0 ratified (2026-12-27, AIDR-0007; v0.1.0 on 2026-07-02); latest repo release v0.4.0 (2026-12-27), which carries it. The v0.2.1 documentation candidate was never published and is superseded by v0.3.0; see audits/release-readiness-2026-09-05.md.
 - The tracked governance inventory contains six records: AIDR-0001–0004 and AIDR-0007 arbitrated and closed, and AIDR-0006 open. AIDR-0006 (provisional Aggregated Intelligence claims, questions A and B) awaits human arbitration; its working state is in the gitignored `working-session/TURNFILE.yaml` at `awaiting-human-decisions`. CONTRIBUTING.md states when an agent may make mechanical metadata edits (settled 2026-12-27).
 - Project status: Inactive (repostatus.org) since 2026-12-27: usable as published and pre-1.0, no longer being actively developed, with support and maintenance as time allows.
 - Companion agent-agnostic AIDR Skill (`skills/aidr/`) ships in-repo as the canonical distribution home (per AIDR-0004).

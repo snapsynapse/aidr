@@ -1,6 +1,6 @@
 ---
 title: "AIDR INTENT"
-version: "0.1.18"
+version: "0.1.19"
 last_updated: 2026-12-27
 status: inactive
 description: "Component-level strategy for AIDR as the minimal single-artifact expression of Turnfile's governance concept, plus the delivery-surface roadmap built on it."
@@ -135,6 +135,7 @@ Deviations from `0_Across/Repo Standards.md`, each with reason and status:
 
 ## Changelog
 
+- 2026-12-27 v0.1.19 - Repo release v0.4.0, carrying SPEC.md v0.2.0.
 - 2026-12-27 v0.1.18 - SPEC.md v0.2.0 ratified via AIDR-0007. Listed what must be settled before v1.0.0.
 - 2026-12-27 v0.1.17 - Corrected statements that did not match the evidence: which decisions have AIDRs and independent positions, where conformance is defined, the missing first tenet, and Codex use of the skill. Recorded the Maintainer's answers on mechanical metadata edits and on four SPEC.md questions, later decided in AIDR-0007.
 - 2026-12-27 v0.1.16 - Closed out delivery surfaces 2 to 5 as not built, each with its reason and restart condition, against gate evidence checked the same day. Recorded that the AgDR maintainer declined interop on 2026-09-20, and that the ADR org listing and FINOS AIR mapping were not done. Project status changed from WIP to Inactive by Maintainer decision the same day; the latest release is v0.3.0 and the specification v0.1.0. The format, SPEC.md and AIDR-0006 are unchanged.

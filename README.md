@@ -39,7 +39,7 @@ From a scratch directory where `aidr-trial` does not already exist, get the rele
 
 Literal
 ```bash
-git clone --branch v0.3.0 --depth 1 https://github.com/snapsynapse/aidr.git aidr-trial
+git clone --branch v0.4.0 --depth 1 https://github.com/snapsynapse/aidr.git aidr-trial
 cd aidr-trial
 ```
 
