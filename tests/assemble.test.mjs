@@ -8,7 +8,7 @@
 // Usage: node tests/assemble.test.mjs   (exit 0 when every check passes, 1 otherwise)
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -140,6 +140,32 @@ check('line break in --arbiter is rejected', rejects(injected, 'single line') &&
 const agentArbiter = attempt(two, ['--arbiter', 'claude']);
 check('a participating agent cannot be named arbiter',
   rejects(agentArbiter, 'arbiter must be a human') && !agentArbiter.text, agentArbiter.out);
+
+// Without --date, the record carries the local calendar day of the newest input, not
+// the UTC day: 04:30 UTC is still the previous evening in Phoenix, and 20:30 UTC is
+// already the next morning in Tokyo.
+function defaultDate(tz, instant) {
+  const root = mkdtempSync(join(tmpdir(), 'aidr-assemble-date-'));
+  try {
+    mkdirSync(join(root, 'in'));
+    mkdirSync(join(root, 'out'));
+    const inputs = [[join(fixtures, 'brief.md'), join(root, 'brief.md')],
+      ...readdirSync(join(fixtures, 'positions')).map((f) => [join(fixtures, 'positions', f), join(root, 'in', f)])];
+    for (const [from, to] of inputs) {
+      writeFileSync(to, readFileSync(from));
+      utimesSync(to, new Date(instant), new Date(instant));
+    }
+    execFileSync('node', [assemble, '--id', 'AIDR-0901', '--title', 'Default date',
+      '--brief', join(root, 'brief.md'), '--positions', join(root, 'in'), '--out', join(root, 'out')],
+    { env: { ...process.env, TZ: tz }, stdio: ['ignore', 'pipe', 'pipe'] });
+    return /^date: (.*)$/m.exec(readFileSync(join(root, 'out', 'AIDR-0901-default-date.md'), 'utf8'))?.[1];
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+const west = defaultDate('America/Phoenix', '2026-07-04T04:30:00Z');
+const east = defaultDate('Asia/Tokyo', '2026-07-03T20:30:00Z');
+check('the default date is the local day, not the UTC day', west === '2026-07-03' && east === '2026-07-04', `Phoenix ${west}, Tokyo ${east}`);
 
 const badDate = attempt(two, ['--date', '2026-13-45']);
 check('impossible --date is rejected', rejects(badDate, 'ISO 8601') && !badDate.text, badDate.out);

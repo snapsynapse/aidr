@@ -8,7 +8,7 @@
 Canonical: https://aidr.work/
 Repository: https://github.com/snapsynapse/aidr
 Updated: 2026-12-27
-Repository release: 0.3.0
+Repository release: 0.4.0
 Specification: 0.2.0 (ratified 2026-12-27)
 Project status: Inactive since 2026-12-27 (usable as published and
 pre-1.0, no longer being actively developed; support and maintenance as time
