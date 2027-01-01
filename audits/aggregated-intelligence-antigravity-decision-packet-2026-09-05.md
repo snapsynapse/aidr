@@ -3,7 +3,8 @@ date: 2026-09-05
 author: Antigravity
 author_role: independent voting reviewer (Google DeepMind / Gemini)
 model_identity: gemini-3.8-flash
-canonical_source: /Users/snap/SynologyDrive/LocalBrain/0_Across/Aggregated Intelligence Review 2026-09-05 Summary.md
+source_note: "2026-12-31: Only the source filename is shown. The original is private."
+canonical_source: Aggregated Intelligence Review 2026-09-05 Summary.md
 status: Antigravity evaluation and multi-provider record completed; awaiting separate human arbitration
 tags: [aggregated-intelligence, across, aidr, decision-packet, antigravity]
 ---

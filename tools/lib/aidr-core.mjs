@@ -258,8 +258,10 @@ export function lintText(text, filename) {
   const decided = fm.status === 'arbitrated' || fm.status === 'superseded';
   if (decided && !fm.decided) errors.push(`status ${fm.status} requires frontmatter field: decided`);
   if (fm.status === 'superseded' && !fm.superseded_by) errors.push('status superseded requires frontmatter field: superseded_by');
-  if (fm.superseded_by && (!/^AIDR-\d{4,}$/.test(fm.superseded_by) || fm.superseded_by === fm.id)) {
-    errors.push(`superseded_by must be another record id: ${fm.superseded_by}`);
+  for (const key of ['supersedes', 'superseded_by']) {
+    if (Object.hasOwn(fm, key) && (!/^AIDR-\d{4,}$/.test(fm[key]) || fm[key] === fm.id)) {
+      errors.push(`${key} must be another record id: ${fm[key]}`);
+    }
   }
 
   const doc = scan(body);
@@ -374,8 +376,6 @@ export const TEMPLATE_PLACEHOLDERS = [
   'Human-authored rationale.',
   'Your Name',
   'https://example.com/',
-  '2026-01-01',
-  '2026-01-02',
 ];
 
 // Returns the placeholder strings still present in a record, in template order.

@@ -3,7 +3,8 @@ date: 2026-09-05
 author: Claude (Sonnet 5)
 author_role: review coordinator and one independent voting reviewer
 model_identity: claude-sonnet-5
-canonical_source: /Users/snap/SynologyDrive/LocalBrain/0_Across/Aggregated Intelligence Proposals A-B Review Session 2026-09-05.md
+source_note: "2026-12-31: Only the source filename is shown. The original is private."
+canonical_source: Aggregated Intelligence Proposals A-B Review Session 2026-09-05.md
 status: Claude's position recorded; Codex's and Antigravity's positions not yet reconciled into the same records; see Reconciliation below
 tags: [aggregated-intelligence, across, aidr, decision-packet, claude]
 ---

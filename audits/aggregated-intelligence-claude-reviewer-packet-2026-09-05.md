@@ -2,7 +2,8 @@
 date: 2026-09-05
 author: Claude (Sonnet 5)
 author_role: reviewer packet author and one independent reviewer, not the human arbiter
-canonical_source: /Users/snap/SynologyDrive/LocalBrain/0_Across/Aggregated Intelligence Proposals A-B Reviewer Packet 2026-09-05.md
+source_note: "2026-12-31: Only the source filename is shown. The original is private."
+canonical_source: Aggregated Intelligence Proposals A-B Reviewer Packet 2026-09-05.md
 status: used to gather one independent position (Claude's own); superseded local-Ollama run discarded; Codex and Antigravity ran separate, differently-worded packets concurrently, not this one
 tags: [aggregated-intelligence, across, aidr, decision-packet, claude]
 ---

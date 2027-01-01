@@ -53,8 +53,9 @@ use different packet wording. None of them is an arbitration.
 | [aggregated-intelligence-claude-decision-packet-2026-09-05.md](aggregated-intelligence-claude-decision-packet-2026-09-05.md) | Claude's decision packet, including how the three efforts collided. |
 | [aggregated-intelligence-codex-decision-packet-2026-09-05.md](aggregated-intelligence-codex-decision-packet-2026-09-05.md) | Codex's decision packet. |
 
-Several links in these files and in AIDR-0006 point to private notes on the Maintainer's
-machine and will not open for anyone else.
+On 2026-12-31 the four packet headers were updated to identify private sources by
+filename. Their review text is unchanged. Local links in AIDR-0006 still refer to
+private material. Use the tracked packets above for the available evidence.
 
 ## Adding an audit
 

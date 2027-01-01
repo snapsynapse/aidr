@@ -5,6 +5,8 @@ title: ''
 labels: bug
 ---
 
+For suspected vulnerabilities, use [private reporting](https://github.com/snapsynapse/aidr/security/advisories/new) or email `info@snapsynapse.com`. Keep sensitive details out of public issues.
+
 ## Description
 
 What's wrong?

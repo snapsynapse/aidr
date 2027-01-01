@@ -3,7 +3,8 @@ date: 2026-09-05
 author: Codex
 author_role: review coordinator and packet author, not an independent voting reviewer
 model_identity: GPT-6-based Codex session; exact backend identifier not independently exposed
-canonical_source: /Users/snap/SynologyDrive/LocalBrain/0_Across/Aggregated Intelligence Decision Packet 2026-09-05.md
+source_note: "2026-12-31: Only the source filename is shown. The original is private."
+canonical_source: Aggregated Intelligence Decision Packet 2026-09-05.md
 source_sha256: 50cb480b1480c5e34f0d458c8d932a5180805ea303e256de30b4e52a7857ae73
 status: awaiting separate human arbitration
 tags: [aggregated-intelligence, across, aidr, decision-packet]

@@ -6,9 +6,9 @@ AIDR is pre-1.0 and Inactive (no longer actively developed). Security-relevant f
 
 ## Reporting a Vulnerability
 
-Report suspected vulnerabilities privately by email to `info@snapsynapse.com`. Include:
+Use [GitHub private vulnerability reporting](https://github.com/snapsynapse/aidr/security/advisories/new) or email `info@snapsynapse.com`. Include the following details.
 
-- Affected file: SPEC.md, tools/aidr-lint.mjs, or a specific record
+- Affected file or tool and its version
 - Reproduction steps
 - Expected and observed behavior
 - Any known impact
