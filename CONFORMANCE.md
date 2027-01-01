@@ -1,6 +1,6 @@
 # Conformance Report
 
-Report date: 2026-12-27
+Report date: 2026-12-31
 Spec version: `0.2.0` (ratified 2026-12-27, AIDR-0007)
 
 ## Claims
@@ -36,6 +36,7 @@ SPEC.md section 5.5 lets `decided_by` be a shorter form of the arbiter's name. T
 | `decisions/AIDR-0002-ratify-spec-v0.1.0.md` | arbitrated | `independent-positions`, `human-arbitrated` |
 | `decisions/AIDR-0003-ship-a-split-decision-recipe-for-ringer.md` | arbitrated | `independent-positions`, `human-arbitrated` |
 | `decisions/AIDR-0004-aidr-skill-distribution-home.md` | arbitrated | `human-arbitrated` |
+| `decisions/AIDR-0006-evaluate-provisional-aggregated-intelligence-claims.md` | open | `independent-positions` |
 | `decisions/AIDR-0007-spec-v1-0-0-clarifications.md` | arbitrated | `independent-positions`, `dissent-preserved`, `human-arbitrated` |
 
 `AIDR-0001` earns only `human-arbitrated`: it was arbitrated with a single position, so it correctly does not earn `independent-positions`, and no dissent was recorded, so it correctly does not earn `dissent-preserved`.
@@ -58,22 +59,18 @@ node tests/run.mjs
 The first command lints the shipped records. The second runs the conformance suite
 (`tests/README.md`), which pins the reference linter to SPEC.md: every invalid fixture
 must be rejected on its specific rule, and every valid record must earn exactly its
-claim set. Suite last run 2026-12-27: 71/71 top-level checks passed, including 26/26 assembler checks.
+claim set. On 2026-12-31 all 78 top-level checks passed locally, including all 26 assembler checks.
 
 CI runs these same checks on pushes to `main` and on pull requests.
 
 ## Strict mode
 
-The linter accepts an optional `--strict` flag:
-
+Use the optional `--strict` flag to check for unfinished template text.
+Literal
 ```bash
 node tools/aidr-lint.mjs --strict decisions/
 ```
-
-Strict mode fails any record that still carries strings from the shipped template. This
-is an authoring aid, not a conformance rule. An unedited template copy is structurally
-conforming and earns all three claims, because the claims are structural by design and
-the linter cannot read intent. Strict mode catches the common first-run mistake of
-linting a template copy before writing anything into it. Conformance is still defined by
-SPEC.md; adding or removing a placeholder string never changes whether a record
-conforms.
+The template itself satisfies all three structural checks. Strict mode flags its
+placeholder text so authors can catch unfinished copies. Dates alone are valid
+record content even when they match the template dates. SPEC.md defines conformance
+independently of this authoring check.

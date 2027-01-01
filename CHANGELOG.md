@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+### Fixed
+
+- The linter checks that both `supersedes` and `superseded_by` identify another record. Strict mode now accepts real dates that coincide with the sample dates.
+- The AIDR quickstart declares GuideCheck profile 2.0.0 at Level 2. Both local copies use the same bytes.
+- The security policy and issue chooser now link to GitHub private vulnerability reporting. The four review packets identify their private sources by filename.
+
 ## [0.4.0] - 2026-12-27
 
 Specification v0.2.0, stricter reference tools, and the project's move to Inactive. The

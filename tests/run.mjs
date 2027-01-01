@@ -64,12 +64,14 @@ const invalid = [
   ['AIDR-0140-position-in-list.md', 'heading inside a list'],
   ['AIDR-0141-heading-after-html-tag.md', 'heading directly after an HTML tag'],
   ['AIDR-0142-comment-on-list-marker.md', 'code block or comment starts on a list marker'],
+  ['AIDR-0143-supersedes-self.md', 'supersedes must be another record id'],
   ['AIDR-01341-filename-number-differs.md', 'filename must start with id AIDR-0134'],
 ];
 
 // Each valid record MUST pass (exit 0) and earn exactly this claim set. Includes the
 // purpose-built fixture plus shipped records/templates in the repo (regression).
 const valid = [
+  [join(validDir, 'AIDR-0144-calendar-dates.md'), []],
   [join(validDir, 'AIDR-0100-valid-full.md'), ['independent-positions', 'dissent-preserved', 'human-arbitrated']],
   // Headings shown inside a code block are not structure: the position after it still counts.
   [join(validDir, 'AIDR-0135-code-block.md'), ['independent-positions', 'dissent-preserved', 'human-arbitrated']],
@@ -85,6 +87,8 @@ const valid = [
   [join(repo, 'templates', 'AIDR-0000-template.md'), ['independent-positions', 'dissent-preserved', 'human-arbitrated']],
   [join(repo, 'decisions', 'AIDR-0002-ratify-spec-v0.1.0.md'), ['independent-positions', 'human-arbitrated']],
   [join(repo, 'decisions', 'AIDR-0003-ship-a-split-decision-recipe-for-ringer.md'), ['independent-positions', 'human-arbitrated']],
+  [join(repo, 'decisions', 'AIDR-0004-aidr-skill-distribution-home.md'), ['human-arbitrated']],
+  [join(repo, 'decisions', 'AIDR-0006-evaluate-provisional-aggregated-intelligence-claims.md'), ['independent-positions']],
   [join(repo, 'decisions', 'AIDR-0007-spec-v1-0-0-clarifications.md'), ['independent-positions', 'dissent-preserved', 'human-arbitrated']],
 ];
 
@@ -129,6 +133,8 @@ for (const [path, claims] of valid) {
 // still carries template placeholders, passes every real record, and leaves default-mode
 // behavior alone (the default-mode expectations above are the regression guard for that).
 const strictChecks = [
+  ['calendar dates alone are not placeholders', () =>
+    lint(join(validDir, 'AIDR-0144-calendar-dates.md'), '--strict').code === 0],
   ['template fails under --strict', () => {
     const { code, out } = lint(join(repo, 'templates', 'AIDR-0000-template.md'), '--strict');
     return code === 1 && out.includes('FAIL') && out.includes('template placeholder');
@@ -181,6 +187,11 @@ const clean = (out) => !/^\s+at /m.test(out);
 const failsWith = (r, text, code = 1) => r.code === code && r.out.includes(text) && clean(r.out);
 
 const cliChecks = [
+  ...['supersedes', 'superseded_by'].map((key) => [`empty ${key} fails`, () => {
+    const record = goodText.replace('---\n', `---\n${key}: ""\n`);
+    const d = dir(`blank-${key}`, { 'AIDR-0100-a.md': record });
+    return failsWith(cli(d), `${key} must be another record id`);
+  }]),
   ['large hostile input finishes quickly', () => {
     const filler = `${'## x\n'.repeat(20000)}## a${' '.repeat(100000)}x\n`;
     const d = dir('large', { 'AIDR-0100-a.md': `${goodText}\n${filler}` });
